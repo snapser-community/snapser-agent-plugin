@@ -812,6 +812,7 @@ it consistent with all our SDK categories.
 ## Snapser CLI
 You can use the Snapser CLI tool to generate SDKs for your Snapend. To download a Snapend SDK, you can use the following command:
 
+{/* TS-FETCH-DEPRECATED: restore "fetch" in the web-ts/ts http-lib lines below next release (was "(axios, fetch)") */}
 <CodeGroup title="Download SDK">
 ```bash
 # Download your Snapend SDK and Protos
@@ -830,8 +831,8 @@ You can use the Snapser CLI tool to generate SDKs for your Snapend. To download 
 # $http_lib (optional) = One of the supported libs
 #   For category=sdk format=unity http-lib=(httpclient, unitywebrequest, restsharp)
 #   For category=sdk format=csharp http-lib=(httpclient, restsharp)
-#   For category=sdk format=web-ts http-lib=(axios, fetch)
-#   For category=sdk format=ts http-lib=(axios, fetch)
+#   For category=sdk format=web-ts http-lib=(axios)
+#   For category=sdk format=ts http-lib=(axios)
 # Example:
 # snapctl snapend download --snapend-id gx5x6bc0 --category snapend-manifest --format yaml --out-path .
 # snapctl snapend download --snapend-id gx5x6bc0 --category sdk --format unity --type user --out-path .

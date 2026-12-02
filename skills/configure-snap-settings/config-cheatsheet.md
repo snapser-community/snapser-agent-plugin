@@ -232,6 +232,11 @@ Snapser ships three TypeScript Admin SDKs, all generated from the same spec:
 These are the mechanical differences that bite when writing calls or a shared
 test harness.
 
+<!-- TS-FETCH-DEPRECATED: remove this note next release -->
+> **Note:** the `fetch` variant is temporarily unavailable for download while it
+> undergoes maintenance. Use `typescript-node` or `typescript-axios` for now. The
+> fetch notes below still apply to SDKs downloaded earlier.
+
 **Common to all three:**
 
 - **Methods are camelCase**, no `admin` infix — `leaderboardsCreateLeaderboard`,
