@@ -163,9 +163,15 @@ Wait for the user to confirm they've tested it. If they want changes to the game
 
 **Reference:** `skills/download-sdk/SKILL.md`
 
+<!-- TS-FETCH-DEPRECATED: restore next release. Was:
 For browser games, use the **`web-ts`** (TypeScript, fetch-based) SDK — NOT `web-js`.
 The `web-js` SDK assumes a bundler pipeline; the `web-ts` SDK can be bundled into one
 minified, dependency-free JS file that drops straight into a `<script>` tag.
+-->
+For browser games, use the **`web-ts`** (TypeScript) SDK with the **`axios`** HTTP library — NOT `web-js`.
+The `web-js` SDK assumes a bundler pipeline; the `web-ts` SDK can be bundled (with axios
+included) into one minified JS file that drops straight into a `<script>` tag.
+The `fetch` HTTP library is temporarily unavailable while it undergoes maintenance.
 
 1. Download the SDK:
 
@@ -175,13 +181,23 @@ snapctl snapend download \
   --category sdk \
   --format web-ts \
   --type user \
+  --http-lib axios \
   --out-path .
 ```
+
+<!-- TS-FETCH-DEPRECATED: drop `--http-lib axios` above and the axios install step below next release -->
 
 2. Unzip it and locate the SDK's `index.ts` entry point (note the exact extracted
    folder name from the output).
 
-3. Bundle + minify into a single file with esbuild (no install needed beyond Node):
+3. Install axios next to the SDK so esbuild can bundle it in:
+
+```bash
+npm install --prefix $extractedSdkPath axios
+```
+
+<!-- TS-FETCH-DEPRECATED: was "3. Bundle + minify into a single file with esbuild (no install needed beyond Node):" and the steps below were numbered 3 and 4 -->
+4. Bundle + minify into a single file with esbuild:
 
 ```bash
 # Default — classic script-tag global, simplest for single-file HTML games:
@@ -195,7 +211,7 @@ npx --yes esbuild@0.24.0 $extractedSdkPath/index.ts \
     --outfile=snapser-sdk.min.js
 ```
 
-4. Include it in the game HTML:
+5. Include it in the game HTML:
 
 ```html
 <!-- IIFE (default): everything is available under the Snapser global -->
@@ -215,6 +231,8 @@ integrating. Check:
 - What the client initialization looks like (the `Configuration` class and its `basePath`)
 - How auth methods are called
 - How API calls are structured
+<!-- TS-FETCH-DEPRECATED: remove the next bullet next release -->
+- Axios SDK calls resolve an `AxiosResponse`: read the payload from `.data`
 
 Read the SDK files to understand the actual API surface. **Do NOT guess the SDK's API —
 read the actual code.**

@@ -703,6 +703,7 @@ snapctl snapend --help
 
 Download Manifest, SDKs and Protos for your Snapend
 
+<!-- TS-FETCH-DEPRECATED: restore "fetch" in the web-ts/ts http-lib lines below next release (was "(axios, fetch)") -->
 ```bash
 # Help for the download command
 snapctl snapend download --help
@@ -721,8 +722,8 @@ snapctl snapend download --help
 # $http_lib (optional) = One of the supported libs
 #   For category=sdk format=unity http-lib=(httpclient, unitywebrequest, restsharp)
 #   For category=sdk format=csharp http-lib=(httpclient, restsharp)
-#   For category=sdk format=web-ts http-lib=(axios, fetch)
-#   For category=sdk format=ts http-lib=(axios, fetch)
+#   For category=sdk format=web-ts http-lib=(axios)
+#   For category=sdk format=ts http-lib=(axios)
 #   For category=sdk format=flutter-dart http-lib=(http, dio)
 #   For category=sdk format=dart http-lib=(http, dio)
 # Example:

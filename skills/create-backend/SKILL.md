@@ -451,6 +451,7 @@ snapctl snapend download \
 1. Run `snapctl snapend download --snapend-id $snapendId --category sdk` with their engine/platform
 2. Tell the user exactly where the SDK was saved and how to import it
 3. Here are the details that you need to pass to the format, type and optional http-lib inputs
+<!-- TS-FETCH-DEPRECATED: restore "fetch" in the web-ts/ts http-lib lines below next release (was "(axios, fetch)") -->
 ```bash
 # $format = One of the supported formats:
 #   snapend-manifest(json) — YAML is supported by the CLI but do NOT use it (long-int issue)
@@ -463,8 +464,8 @@ snapctl snapend download \
 # $http_lib (optional) = One of the supported libs
 #   For category=sdk format=unity http-lib=(httpclient, unitywebrequest, restsharp)
 #   For category=sdk format=csharp http-lib=(httpclient, restsharp)
-#   For category=sdk format=web-ts http-lib=(axios, fetch)
-#   For category=sdk format=ts http-lib=(axios, fetch)
+#   For category=sdk format=web-ts http-lib=(axios)
+#   For category=sdk format=ts http-lib=(axios)
 #   For category=sdk format=flutter-dart http-lib=(http, dio)
 #   For category=sdk format=dart http-lib=(http, dio)
 ```
