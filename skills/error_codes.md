@@ -60,6 +60,20 @@ When a snapctl command fails:
 | 26 | BYOGS publish permission error | User lacks publish permissions. Verify API key scopes or contact org admin. |
 | 27 | BYOGS publish duplicate tag error | Use a different tag — this tag already exists in the registry. |
 
+## BYOJob Errors
+
+| Code | Description | Recovery |
+|------|-------------|----------|
+| 130 | Generic BYOJob error | Check the command arguments and retry. |
+| 131 | BYOJob dependency missing | Ensure Docker is installed and running. |
+| 132 | BYOJob ECR login error | Re-authenticate: verify the API key has registry permissions. |
+| 133 | BYOJob build error | Check the Dockerfile and build context. Run `docker build` locally to debug. |
+| 134 | BYOJob tag error | The tag must be a valid Docker tag of at most 56 characters. |
+| 135 | BYOJob publish error | Check network connectivity. If the image repository is full (500 images), prune with `snapctl image-manager delete-images --category byojob`. |
+| 136 | BYOJob publish duplicate tag error | Use a new tag (for example `user-migration-v2`). |
+| 137 | BYOJob job command error | Verify `--snapend-id` and `--job-id`, that the Snapend has the Jobs snap, and that no other run is active (see the job's overlap policy). |
+| 138 | BYOJob run command error | Verify `--run-id` and the run state: a cancelled run cannot resume, and `run-tune` only works on an active run. |
+
 ## BYOSnap Errors
 
 | Code | Description | Recovery |

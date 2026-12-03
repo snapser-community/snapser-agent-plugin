@@ -157,6 +157,40 @@ near the end.
   hardware profile (dev/stage/prod) — environment-specific, not automatable
   without a deployed image. Reads (`get_fleets`, `list_game_servers`) are safe.
 
+### jobs (Jobs snap — BYOJob workers)
+- API class `JobsServiceApi` (`snapser/api/jobs_service_api.py`). Job CRUD:
+  `jobs_create_job`, `jobs_update_job`, `jobs_get_job`, `jobs_list_jobs`,
+  `jobs_delete_job`. Runs: `jobs_start_run`, `jobs_start_test_run`,
+  `jobs_get_run`, `jobs_list_runs`, `jobs_pause_run`, `jobs_resume_run`,
+  `jobs_cancel_run`, `jobs_tune_run`, `jobs_rerun_failures`,
+  `jobs_list_run_failures`, `jobs_delete_runs`. Workflow:
+  `skills/run-batch-job/SKILL.md`.
+- `JobsCreateJobRequest` needs `name` and `worker` (`JobsWorkerSpec`).
+  `worker.image_tag` must already be published with `snapctl byojob publish`
+  and is passed **without** the `byojob.` prefix.
+- Enums: `JobsOverlapPolicy` (`OVERLAP_POLICY_SKIP_NEW` default,
+  `OVERLAP_POLICY_CANCEL_ACTIVE`), `JobsSource` (`SOURCE_PLAYERS` is the only
+  source), `JobsRunTrigger` (set `RUN_TRIGGER_API` on SDK-started runs),
+  `JobsRunState` (`RUN_STATE_PENDING|RUNNING|PAUSED|COMPLETED|FAILED|CANCELLED`).
+- Units differ from the Web App: `JobsRunSettings.timeout_ms` and
+  `JobsRetryPolicy.initial_backoff_ms` / `max_backoff_ms` are **milliseconds**;
+  `failure_threshold` is a **fraction 0..1** (0.5 = 50%); `rate_per_sec` is
+  batches per second. `JobsFilter.created_after` / `created_before` are
+  **Unix seconds as strings**.
+- Worker resources are **strings**: `cpu_request` / `cpu_limit` like `"500m"`
+  or `"0.5"` (max 2 cores), `memory_request` / `memory_limit` like `"512Mi"`
+  (max 1Gi). Set only one of a pair and the other takes the same value.
+- Limits (server-validated): batch_size 1–1000, worker_replicas 1–8,
+  concurrency 1–64, rate_per_sec 1–100, max_attempts 1–10, test sample_size or
+  item_ids 1–1000, env vars up to 64. Full table: `data/docs/infra/snaps/jobs/index.mdx`.
+- `jobs_update_job` is a `PATCH` with `JobsServiceUpdateJobBody`. To be safe,
+  `jobs_get_job` first and send each nested object you change (`worker`,
+  `settings`, `filter`) whole, with its other fields copied from the current job.
+- Test runs take `JobsServiceStartTestRunBody` with **either** `sample_size`
+  **or** `item_ids` (`JobsItemIds`), not both.
+- One active run per Snapend. A second start fails (or cancels the active run)
+  according to the job's overlap policy.
+
 ### guilds / parties / lobbies
 - Settings-style: `get_settings` + `patch_settings`/`update_settings`. Read
   first, mutate, restore.

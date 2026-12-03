@@ -248,6 +248,12 @@ it contains the detailed step-by-step instructions.
 | `skills/byogs-publish/SKILL.md` | User wants to publish a custom game server image to Snapser |
 | `skills/test-fleet-e2e/SKILL.md` | User wants to deploy a game server fleet, set up game server hosting, or test a fleet end-to-end. Covers the full flow: publish image → create Snapend with fleet → verify |
 
+### Batch Jobs (BYOJob)
+
+| Skill | When to use |
+|---|---|
+| `skills/run-batch-job/SKILL.md` | User wants to run their own code over every user (data migration, backfill, reward grant, cleanup, nightly maintenance) with the Jobs snap. Covers the worker contract, `snapctl byojob publish`, creating the job via the Admin SDK, test run, full run, run control and scheduling |
+
 ### Reference Files (Not Workflows)
 
 These are data and reference files that other skills read — don't use them as standalone workflows:
@@ -378,6 +384,24 @@ If they ask for Unity, Unreal, or Roblox, redirect to `skills/full-game-backend-
    (see skills/build-web-game/SKILL.md Stage 5; do NOT use web-js for unbundled games)
 6. Wire the SDK into the game → auth login, leaderboard, save/load
 7. User tests the full game with live backend
+```
+
+### Workflow 6 — Batch Job over every user (Jobs snap)
+
+**Skill:** `skills/run-batch-job/SKILL.md`
+**When:** The user wants to run code once per user across their user base — a data
+migration, backfill, reward grant or cleanup, once or on a schedule. Jobs is a Premium snap.
+
+```
+1. Make sure the Snapend has the jobs snap → skills/update-backend/SKILL.md if not
+2. Write the worker (GET /health, POST /batch) → start from
+   https://github.com/snapser-community/snapser-byojobs (basic/byojob-go); must be idempotent
+3. Publish the image → snapctl byojob publish --tag $tag --path $path
+4. Create the job → bundled Admin SDK (JobsServiceApi.jobs_create_job) or the Web App
+5. Test run → snapctl byojob job-test --sample-size 50, then run-status --watch
+6. Full run → snapctl byojob job-run (only after the user approves)
+7. Operate → run-tune, run-pause/resume, run-failures, run-rerun-failures
+8. Optional: schedule it with a Scheduler task that uses the Job action
 ```
 
 ### Modifying an Existing Snapend

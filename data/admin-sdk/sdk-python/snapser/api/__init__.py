@@ -1,12 +1,14 @@
 # flake8: noqa
 
 # import apis into api package
+from snapser.api.assets_service_api import AssetsServiceApi
 from snapser.api.auth_service_api import AuthServiceApi
 from snapser.api.experiments_service_api import ExperimentsServiceApi
 from snapser.api.game_server_fleets_service_api import GameServerFleetsServiceApi
 from snapser.api.guilds_service_api import GuildsServiceApi
 from snapser.api.iap_service_api import IAPServiceApi
 from snapser.api.inventory_service_api import InventoryServiceApi
+from snapser.api.jobs_service_api import JobsServiceApi
 from snapser.api.leaderboards_service_api import LeaderboardsServiceApi
 from snapser.api.lobbies_service_api import LobbiesServiceApi
 from snapser.api.matchmaking_service_api import MatchmakingServiceApi

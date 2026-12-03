@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -18,6 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from snapser.int64 import Int64
 from typing import Any, ClassVar, Dict, List, Optional
 from snapser.models.leaderboards_tier import LeaderboardsTier
 from typing import Optional, Set
@@ -28,8 +29,9 @@ class LeaderboardsServicePatchLeaderboardBody(BaseModel):
     LeaderboardsServicePatchLeaderboardBody
     """ # noqa: E501
     description: Optional[StrictStr] = Field(default=None, description="Human-readable description of the leaderboard")
+    retained_periods: Optional[Int64] = Field(default=None, description="Number of previous periods to keep for a recurring leaderboard. 0 keeps all periods.")
     tiers: Optional[List[LeaderboardsTier]] = Field(default=None, description="Tier definitions for a tiered leaderboard. Empty for global leaderboards")
-    __properties: ClassVar[List[str]] = ["description", "tiers"]
+    __properties: ClassVar[List[str]] = ["description", "retained_periods", "tiers"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,6 +92,7 @@ class LeaderboardsServicePatchLeaderboardBody(BaseModel):
 
         _obj = cls.model_validate({
             "description": obj.get("description"),
+            "retained_periods": obj.get("retained_periods"),
             "tiers": [LeaderboardsTier.from_dict(_item) for _item in obj["tiers"]] if obj.get("tiers") is not None else None
         })
         return _obj
