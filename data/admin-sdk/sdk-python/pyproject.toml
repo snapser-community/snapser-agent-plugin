@@ -1,12 +1,12 @@
 [project]
 name = "snapser"
 version = "1.0.0"
-description = "Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829"
+description = "Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f"
 authors = [
   {name = "OpenAPI Generator Community",email = "team@openapitools.org"},
 ]
 readme = "README.md"
-keywords = ["OpenAPI", "OpenAPI-Generator", "Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829"]
+keywords = ["OpenAPI", "OpenAPI-Generator", "Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f"]
 requires-python = ">=3.9"
 
 dependencies = [

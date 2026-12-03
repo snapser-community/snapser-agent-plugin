@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -33,11 +33,11 @@ REQUIRES = [
 setup(
     name=NAME,
     version=VERSION,
-    description="Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829",
+    description="Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f",
     author="OpenAPI Generator community",
     author_email="team@openapitools.org",
     url="",
-    keywords=["OpenAPI", "OpenAPI-Generator", "Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829"],
+    keywords=["OpenAPI", "OpenAPI-Generator", "Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f"],
     install_requires=REQUIRES,
     packages=find_packages(exclude=["test", "tests"]),
     include_package_data=True,

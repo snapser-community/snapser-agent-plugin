@@ -1,8 +1,11 @@
 # Bundled Admin SDK
 
-- Generated against: **all snaps v1.12.0** (Snapser coordinated release)
+- Generated against: **all snaps v1.18.0** (Snapser coordinated release)
 - Language: Python (package `snapser`, pydantic v2)
-- Plugin release: 1.17.0 (plugin versions track Snapser platform releases)
+- Plugin release: 1.18.0 (plugin versions track Snapser platform releases)
+- New in this build: the **Jobs** service (`snapser/api/jobs_service_api.py`, see
+  `skills/run-batch-job/SKILL.md`) and the **Assets** service
+  (`snapser/api/assets_service_api.py`).
 - Baked-in base URL patched to the production gateway
   (`https://gateway.snapser.com/snapser/v1/snapser-api/clusters`);
   Enterprise deployments are handled at runtime

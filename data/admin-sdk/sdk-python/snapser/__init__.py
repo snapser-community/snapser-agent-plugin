@@ -3,7 +3,7 @@
 # flake8: noqa
 
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -18,12 +18,14 @@ __version__ = "1.0.0"
 
 # Define package exports
 __all__ = [
+    "AssetsServiceApi",
     "AuthServiceApi",
     "ExperimentsServiceApi",
     "GameServerFleetsServiceApi",
     "GuildsServiceApi",
     "IAPServiceApi",
     "InventoryServiceApi",
+    "JobsServiceApi",
     "LeaderboardsServiceApi",
     "LobbiesServiceApi",
     "MatchmakingServiceApi",
@@ -45,6 +47,16 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AssetsAsset",
+    "AssetsBucket",
+    "AssetsCreateBucketRequest",
+    "AssetsCreateBucketResponse",
+    "AssetsDeleteAppAssetsResponse",
+    "AssetsDeleteBucketResponse",
+    "AssetsGetAppAssetsResponse",
+    "AssetsGetBucketsResponse",
+    "AssetsServiceUpdateBucketBody",
+    "AssetsUpdateBucketResponse",
     "AuthAdmissionQueueBypass",
     "AuthAdmissionsQueueSettings",
     "AuthAnonLogin",
@@ -148,6 +160,7 @@ __all__ = [
     "GameServerFleetsListSpec",
     "GameServerFleetsListStatus",
     "GameServerFleetsRegionList",
+    "GameServerFleetsRegionOverride",
     "GameServerFleetsServiceAllocateGameServerBody",
     "GameServerFleetsServiceUpdateFleetBody",
     "GameServerFleetsUpdateFleetResponse",
@@ -229,6 +242,35 @@ __all__ = [
     "InventoryUnlockCostType",
     "InventoryUpdateDiscountResponse",
     "InventoryUpdateDropTableResponse",
+    "JobsCreateJobRequest",
+    "JobsDeleteRunsResponse",
+    "JobsEnvVar",
+    "JobsFilter",
+    "JobsItemIds",
+    "JobsJob",
+    "JobsListJobsResponse",
+    "JobsListRunFailuresResponse",
+    "JobsListRunsResponse",
+    "JobsOverlapPolicy",
+    "JobsProgress",
+    "JobsRetryPolicy",
+    "JobsRun",
+    "JobsRunFailure",
+    "JobsRunKind",
+    "JobsRunSettings",
+    "JobsRunState",
+    "JobsRunTrigger",
+    "JobsServiceCancelRunBody",
+    "JobsServicePauseRunBody",
+    "JobsServiceRerunFailuresBody",
+    "JobsServiceResumeRunBody",
+    "JobsServiceStartRunBody",
+    "JobsServiceStartTestRunBody",
+    "JobsServiceTuneRunBody",
+    "JobsServiceUpdateJobBody",
+    "JobsSource",
+    "JobsWorkerSpec",
+    "JobsWorkerStatus",
     "KeySearchableType",
     "LatencyFilterLatencyStep",
     "LeaderboardsCreateLeaderboardRequest",
@@ -424,12 +466,14 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from snapser.api.assets_service_api import AssetsServiceApi as AssetsServiceApi
 from snapser.api.auth_service_api import AuthServiceApi as AuthServiceApi
 from snapser.api.experiments_service_api import ExperimentsServiceApi as ExperimentsServiceApi
 from snapser.api.game_server_fleets_service_api import GameServerFleetsServiceApi as GameServerFleetsServiceApi
 from snapser.api.guilds_service_api import GuildsServiceApi as GuildsServiceApi
 from snapser.api.iap_service_api import IAPServiceApi as IAPServiceApi
 from snapser.api.inventory_service_api import InventoryServiceApi as InventoryServiceApi
+from snapser.api.jobs_service_api import JobsServiceApi as JobsServiceApi
 from snapser.api.leaderboards_service_api import LeaderboardsServiceApi as LeaderboardsServiceApi
 from snapser.api.lobbies_service_api import LobbiesServiceApi as LobbiesServiceApi
 from snapser.api.matchmaking_service_api import MatchmakingServiceApi as MatchmakingServiceApi
@@ -455,6 +499,16 @@ from snapser.exceptions import ApiAttributeError as ApiAttributeError
 from snapser.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from snapser.models.assets_asset import AssetsAsset as AssetsAsset
+from snapser.models.assets_bucket import AssetsBucket as AssetsBucket
+from snapser.models.assets_create_bucket_request import AssetsCreateBucketRequest as AssetsCreateBucketRequest
+from snapser.models.assets_create_bucket_response import AssetsCreateBucketResponse as AssetsCreateBucketResponse
+from snapser.models.assets_delete_app_assets_response import AssetsDeleteAppAssetsResponse as AssetsDeleteAppAssetsResponse
+from snapser.models.assets_delete_bucket_response import AssetsDeleteBucketResponse as AssetsDeleteBucketResponse
+from snapser.models.assets_get_app_assets_response import AssetsGetAppAssetsResponse as AssetsGetAppAssetsResponse
+from snapser.models.assets_get_buckets_response import AssetsGetBucketsResponse as AssetsGetBucketsResponse
+from snapser.models.assets_service_update_bucket_body import AssetsServiceUpdateBucketBody as AssetsServiceUpdateBucketBody
+from snapser.models.assets_update_bucket_response import AssetsUpdateBucketResponse as AssetsUpdateBucketResponse
 from snapser.models.auth_admission_queue_bypass import AuthAdmissionQueueBypass as AuthAdmissionQueueBypass
 from snapser.models.auth_admissions_queue_settings import AuthAdmissionsQueueSettings as AuthAdmissionsQueueSettings
 from snapser.models.auth_anon_login import AuthAnonLogin as AuthAnonLogin
@@ -558,6 +612,7 @@ from snapser.models.game_server_fleets_list_game_servers_response import GameSer
 from snapser.models.game_server_fleets_list_spec import GameServerFleetsListSpec as GameServerFleetsListSpec
 from snapser.models.game_server_fleets_list_status import GameServerFleetsListStatus as GameServerFleetsListStatus
 from snapser.models.game_server_fleets_region_list import GameServerFleetsRegionList as GameServerFleetsRegionList
+from snapser.models.game_server_fleets_region_override import GameServerFleetsRegionOverride as GameServerFleetsRegionOverride
 from snapser.models.game_server_fleets_service_allocate_game_server_body import GameServerFleetsServiceAllocateGameServerBody as GameServerFleetsServiceAllocateGameServerBody
 from snapser.models.game_server_fleets_service_update_fleet_body import GameServerFleetsServiceUpdateFleetBody as GameServerFleetsServiceUpdateFleetBody
 from snapser.models.game_server_fleets_update_fleet_response import GameServerFleetsUpdateFleetResponse as GameServerFleetsUpdateFleetResponse
@@ -639,6 +694,35 @@ from snapser.models.inventory_unlock_cost import InventoryUnlockCost as Inventor
 from snapser.models.inventory_unlock_cost_type import InventoryUnlockCostType as InventoryUnlockCostType
 from snapser.models.inventory_update_discount_response import InventoryUpdateDiscountResponse as InventoryUpdateDiscountResponse
 from snapser.models.inventory_update_drop_table_response import InventoryUpdateDropTableResponse as InventoryUpdateDropTableResponse
+from snapser.models.jobs_create_job_request import JobsCreateJobRequest as JobsCreateJobRequest
+from snapser.models.jobs_delete_runs_response import JobsDeleteRunsResponse as JobsDeleteRunsResponse
+from snapser.models.jobs_env_var import JobsEnvVar as JobsEnvVar
+from snapser.models.jobs_filter import JobsFilter as JobsFilter
+from snapser.models.jobs_item_ids import JobsItemIds as JobsItemIds
+from snapser.models.jobs_job import JobsJob as JobsJob
+from snapser.models.jobs_list_jobs_response import JobsListJobsResponse as JobsListJobsResponse
+from snapser.models.jobs_list_run_failures_response import JobsListRunFailuresResponse as JobsListRunFailuresResponse
+from snapser.models.jobs_list_runs_response import JobsListRunsResponse as JobsListRunsResponse
+from snapser.models.jobs_overlap_policy import JobsOverlapPolicy as JobsOverlapPolicy
+from snapser.models.jobs_progress import JobsProgress as JobsProgress
+from snapser.models.jobs_retry_policy import JobsRetryPolicy as JobsRetryPolicy
+from snapser.models.jobs_run import JobsRun as JobsRun
+from snapser.models.jobs_run_failure import JobsRunFailure as JobsRunFailure
+from snapser.models.jobs_run_kind import JobsRunKind as JobsRunKind
+from snapser.models.jobs_run_settings import JobsRunSettings as JobsRunSettings
+from snapser.models.jobs_run_state import JobsRunState as JobsRunState
+from snapser.models.jobs_run_trigger import JobsRunTrigger as JobsRunTrigger
+from snapser.models.jobs_service_cancel_run_body import JobsServiceCancelRunBody as JobsServiceCancelRunBody
+from snapser.models.jobs_service_pause_run_body import JobsServicePauseRunBody as JobsServicePauseRunBody
+from snapser.models.jobs_service_rerun_failures_body import JobsServiceRerunFailuresBody as JobsServiceRerunFailuresBody
+from snapser.models.jobs_service_resume_run_body import JobsServiceResumeRunBody as JobsServiceResumeRunBody
+from snapser.models.jobs_service_start_run_body import JobsServiceStartRunBody as JobsServiceStartRunBody
+from snapser.models.jobs_service_start_test_run_body import JobsServiceStartTestRunBody as JobsServiceStartTestRunBody
+from snapser.models.jobs_service_tune_run_body import JobsServiceTuneRunBody as JobsServiceTuneRunBody
+from snapser.models.jobs_service_update_job_body import JobsServiceUpdateJobBody as JobsServiceUpdateJobBody
+from snapser.models.jobs_source import JobsSource as JobsSource
+from snapser.models.jobs_worker_spec import JobsWorkerSpec as JobsWorkerSpec
+from snapser.models.jobs_worker_status import JobsWorkerStatus as JobsWorkerStatus
 from snapser.models.key_searchable_type import KeySearchableType as KeySearchableType
 from snapser.models.latency_filter_latency_step import LatencyFilterLatencyStep as LatencyFilterLatencyStep
 from snapser.models.leaderboards_create_leaderboard_request import LeaderboardsCreateLeaderboardRequest as LeaderboardsCreateLeaderboardRequest

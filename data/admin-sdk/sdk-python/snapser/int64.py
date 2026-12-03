@@ -1,6 +1,6 @@
 # coding: utf-8
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
