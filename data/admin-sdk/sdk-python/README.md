@@ -66,18 +66,18 @@ configuration = snapser.Configuration(
 # Enter a context with an instance of the API client
 with snapser.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = snapser.AuthServiceApi(api_client)
+    api_instance = snapser.AssetsServiceApi(api_client)
     api_key = 'api_key_example' # str | API key issued from the Snapser portal under Developer Center → API Keys. Required on every Admin SDK call.
     cluster_id = 'cluster_id_example' # str | Target Snapend cluster ID — selected at call time so the same Admin SDK can target any cluster in the game.
-    body = snapser.AuthCreateApiKeyRequest() # AuthCreateApiKeyRequest | 
+    body = snapser.AssetsCreateBucketRequest() # AssetsCreateBucketRequest | 
 
     try:
-        # Create API key
-        api_response = api_instance.auth_create_api_key(api_key, cluster_id, body)
-        print("The response of AuthServiceApi->auth_create_api_key:\n")
+        # Create bucket
+        api_response = api_instance.assets_create_bucket(api_key, cluster_id, body)
+        print("The response of AssetsServiceApi->assets_create_bucket:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AuthServiceApi->auth_create_api_key: %s\n" % e)
+        print("Exception when calling AssetsServiceApi->assets_create_bucket: %s\n" % e)
 
 ```
 
@@ -87,6 +87,12 @@ All URIs are relative to *https://gateway.snapser.com/snapser/v1/snapser-api/clu
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AssetsServiceApi* | [**assets_create_bucket**](docs/AssetsServiceApi.md#assets_create_bucket) | **POST** /{cluster_id}/services/assets/settings/buckets | Create bucket
+*AssetsServiceApi* | [**assets_delete_app_assets_internal**](docs/AssetsServiceApi.md#assets_delete_app_assets_internal) | **DELETE** /{cluster_id}/services/assets/settings/app-assets | Delete app assets
+*AssetsServiceApi* | [**assets_delete_bucket**](docs/AssetsServiceApi.md#assets_delete_bucket) | **DELETE** /{cluster_id}/services/assets/settings/buckets/{bucket_id} | Delete bucket
+*AssetsServiceApi* | [**assets_get_app_assets_internal**](docs/AssetsServiceApi.md#assets_get_app_assets_internal) | **GET** /{cluster_id}/services/assets/settings/app-assets | Get app assets
+*AssetsServiceApi* | [**assets_get_buckets**](docs/AssetsServiceApi.md#assets_get_buckets) | **GET** /{cluster_id}/services/assets/settings/buckets | Get buckets
+*AssetsServiceApi* | [**assets_update_bucket**](docs/AssetsServiceApi.md#assets_update_bucket) | **PUT** /{cluster_id}/services/assets/settings/buckets/{bucket_id} | Update bucket
 *AuthServiceApi* | [**auth_create_api_key**](docs/AuthServiceApi.md#auth_create_api_key) | **POST** /{cluster_id}/services/auth/settings/api-keys | Create API key
 *AuthServiceApi* | [**auth_delete_anon_login**](docs/AuthServiceApi.md#auth_delete_anon_login) | **DELETE** /{cluster_id}/services/auth/settings/anon-login | Delete anonymous login
 *AuthServiceApi* | [**auth_delete_api_key**](docs/AuthServiceApi.md#auth_delete_api_key) | **DELETE** /{cluster_id}/services/auth/settings/api-keys/{name} | Delete API key
@@ -206,6 +212,22 @@ Class | Method | HTTP request | Description
 *InventoryServiceApi* | [**inventory_update_drop_table**](docs/InventoryServiceApi.md#inventory_update_drop_table) | **PATCH** /{cluster_id}/services/inventory/settings/drop-tables/{drop_table_name} | Update drop table
 *InventoryServiceApi* | [**inventory_update_inventory_settings**](docs/InventoryServiceApi.md#inventory_update_inventory_settings) | **PATCH** /{cluster_id}/services/inventory/settings/inventory-settings | Update inventory settings
 *InventoryServiceApi* | [**inventory_update_one_time_grant**](docs/InventoryServiceApi.md#inventory_update_one_time_grant) | **PATCH** /{cluster_id}/services/inventory/settings/one-time-grants/{grant_id} | Update one-time grant
+*JobsServiceApi* | [**jobs_cancel_run**](docs/JobsServiceApi.md#jobs_cancel_run) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id}/cancel | Cancel run
+*JobsServiceApi* | [**jobs_create_job**](docs/JobsServiceApi.md#jobs_create_job) | **POST** /{cluster_id}/services/jobs/settings/jobs | Create job
+*JobsServiceApi* | [**jobs_delete_job**](docs/JobsServiceApi.md#jobs_delete_job) | **DELETE** /{cluster_id}/services/jobs/settings/jobs/{job_id} | Delete job
+*JobsServiceApi* | [**jobs_delete_runs**](docs/JobsServiceApi.md#jobs_delete_runs) | **DELETE** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs | Delete runs
+*JobsServiceApi* | [**jobs_get_job**](docs/JobsServiceApi.md#jobs_get_job) | **GET** /{cluster_id}/services/jobs/settings/jobs/{job_id} | Get job
+*JobsServiceApi* | [**jobs_get_run**](docs/JobsServiceApi.md#jobs_get_run) | **GET** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id} | Get run
+*JobsServiceApi* | [**jobs_list_jobs**](docs/JobsServiceApi.md#jobs_list_jobs) | **GET** /{cluster_id}/services/jobs/settings/jobs | List jobs
+*JobsServiceApi* | [**jobs_list_run_failures**](docs/JobsServiceApi.md#jobs_list_run_failures) | **GET** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id}/failures | List run failures
+*JobsServiceApi* | [**jobs_list_runs**](docs/JobsServiceApi.md#jobs_list_runs) | **GET** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs | List runs
+*JobsServiceApi* | [**jobs_pause_run**](docs/JobsServiceApi.md#jobs_pause_run) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id}/pause | Pause run
+*JobsServiceApi* | [**jobs_rerun_failures**](docs/JobsServiceApi.md#jobs_rerun_failures) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id}/rerun-failures | Rerun failures
+*JobsServiceApi* | [**jobs_resume_run**](docs/JobsServiceApi.md#jobs_resume_run) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id}/resume | Resume run
+*JobsServiceApi* | [**jobs_start_run**](docs/JobsServiceApi.md#jobs_start_run) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs | Start run
+*JobsServiceApi* | [**jobs_start_test_run**](docs/JobsServiceApi.md#jobs_start_test_run) | **POST** /{cluster_id}/services/jobs/settings/jobs/{job_id}/test-runs | Start test run
+*JobsServiceApi* | [**jobs_tune_run**](docs/JobsServiceApi.md#jobs_tune_run) | **PATCH** /{cluster_id}/services/jobs/settings/jobs/{job_id}/runs/{run_id} | Tune run
+*JobsServiceApi* | [**jobs_update_job**](docs/JobsServiceApi.md#jobs_update_job) | **PATCH** /{cluster_id}/services/jobs/settings/jobs/{job_id} | Update job
 *LeaderboardsServiceApi* | [**leaderboards_create_leaderboard**](docs/LeaderboardsServiceApi.md#leaderboards_create_leaderboard) | **POST** /{cluster_id}/services/leaderboards/settings/leaderboards | Create a leaderboard
 *LeaderboardsServiceApi* | [**leaderboards_delete_leaderboard**](docs/LeaderboardsServiceApi.md#leaderboards_delete_leaderboard) | **DELETE** /{cluster_id}/services/leaderboards/settings/leaderboards/{leaderboard_name} | Delete a leaderboard
 *LeaderboardsServiceApi* | [**leaderboards_get_leaderboards**](docs/LeaderboardsServiceApi.md#leaderboards_get_leaderboards) | **GET** /{cluster_id}/services/leaderboards/settings/leaderboards | List leaderboards
@@ -317,6 +339,16 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AssetsAsset](docs/AssetsAsset.md)
+ - [AssetsBucket](docs/AssetsBucket.md)
+ - [AssetsCreateBucketRequest](docs/AssetsCreateBucketRequest.md)
+ - [AssetsCreateBucketResponse](docs/AssetsCreateBucketResponse.md)
+ - [AssetsDeleteAppAssetsResponse](docs/AssetsDeleteAppAssetsResponse.md)
+ - [AssetsDeleteBucketResponse](docs/AssetsDeleteBucketResponse.md)
+ - [AssetsGetAppAssetsResponse](docs/AssetsGetAppAssetsResponse.md)
+ - [AssetsGetBucketsResponse](docs/AssetsGetBucketsResponse.md)
+ - [AssetsServiceUpdateBucketBody](docs/AssetsServiceUpdateBucketBody.md)
+ - [AssetsUpdateBucketResponse](docs/AssetsUpdateBucketResponse.md)
  - [AuthAdmissionQueueBypass](docs/AuthAdmissionQueueBypass.md)
  - [AuthAdmissionsQueueSettings](docs/AuthAdmissionsQueueSettings.md)
  - [AuthAnonLogin](docs/AuthAnonLogin.md)
@@ -420,6 +452,7 @@ Class | Method | HTTP request | Description
  - [GameServerFleetsListSpec](docs/GameServerFleetsListSpec.md)
  - [GameServerFleetsListStatus](docs/GameServerFleetsListStatus.md)
  - [GameServerFleetsRegionList](docs/GameServerFleetsRegionList.md)
+ - [GameServerFleetsRegionOverride](docs/GameServerFleetsRegionOverride.md)
  - [GameServerFleetsServiceAllocateGameServerBody](docs/GameServerFleetsServiceAllocateGameServerBody.md)
  - [GameServerFleetsServiceUpdateFleetBody](docs/GameServerFleetsServiceUpdateFleetBody.md)
  - [GameServerFleetsUpdateFleetResponse](docs/GameServerFleetsUpdateFleetResponse.md)
@@ -501,6 +534,35 @@ Class | Method | HTTP request | Description
  - [InventoryUnlockCostType](docs/InventoryUnlockCostType.md)
  - [InventoryUpdateDiscountResponse](docs/InventoryUpdateDiscountResponse.md)
  - [InventoryUpdateDropTableResponse](docs/InventoryUpdateDropTableResponse.md)
+ - [JobsCreateJobRequest](docs/JobsCreateJobRequest.md)
+ - [JobsDeleteRunsResponse](docs/JobsDeleteRunsResponse.md)
+ - [JobsEnvVar](docs/JobsEnvVar.md)
+ - [JobsFilter](docs/JobsFilter.md)
+ - [JobsItemIds](docs/JobsItemIds.md)
+ - [JobsJob](docs/JobsJob.md)
+ - [JobsListJobsResponse](docs/JobsListJobsResponse.md)
+ - [JobsListRunFailuresResponse](docs/JobsListRunFailuresResponse.md)
+ - [JobsListRunsResponse](docs/JobsListRunsResponse.md)
+ - [JobsOverlapPolicy](docs/JobsOverlapPolicy.md)
+ - [JobsProgress](docs/JobsProgress.md)
+ - [JobsRetryPolicy](docs/JobsRetryPolicy.md)
+ - [JobsRun](docs/JobsRun.md)
+ - [JobsRunFailure](docs/JobsRunFailure.md)
+ - [JobsRunKind](docs/JobsRunKind.md)
+ - [JobsRunSettings](docs/JobsRunSettings.md)
+ - [JobsRunState](docs/JobsRunState.md)
+ - [JobsRunTrigger](docs/JobsRunTrigger.md)
+ - [JobsServiceCancelRunBody](docs/JobsServiceCancelRunBody.md)
+ - [JobsServicePauseRunBody](docs/JobsServicePauseRunBody.md)
+ - [JobsServiceRerunFailuresBody](docs/JobsServiceRerunFailuresBody.md)
+ - [JobsServiceResumeRunBody](docs/JobsServiceResumeRunBody.md)
+ - [JobsServiceStartRunBody](docs/JobsServiceStartRunBody.md)
+ - [JobsServiceStartTestRunBody](docs/JobsServiceStartTestRunBody.md)
+ - [JobsServiceTuneRunBody](docs/JobsServiceTuneRunBody.md)
+ - [JobsServiceUpdateJobBody](docs/JobsServiceUpdateJobBody.md)
+ - [JobsSource](docs/JobsSource.md)
+ - [JobsWorkerSpec](docs/JobsWorkerSpec.md)
+ - [JobsWorkerStatus](docs/JobsWorkerStatus.md)
  - [KeySearchableType](docs/KeySearchableType.md)
  - [LatencyFilterLatencyStep](docs/LatencyFilterLatencyStep.md)
  - [LeaderboardsCreateLeaderboardRequest](docs/LeaderboardsCreateLeaderboardRequest.md)

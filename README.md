@@ -5,7 +5,7 @@ Build and manage game backends without leaving your editor. The Snapser plugin b
 Works with **Claude** (Claude Code + Cowork), **OpenAI Codex**, **OpenCode**, and **Cursor** from this single repo — see [docs/INSTALL.md](docs/INSTALL.md).
 
 <!-- docs-version:start -->
-> **Bundled Snapser docs:** up to platform release **1.17.0** (November 9, 2026) · Admin SDK targets: see [data/admin-sdk/VERSION.md](data/admin-sdk/VERSION.md)
+> **Bundled Snapser docs:** up to platform release **1.18.0** (December 3, 2026) · Admin SDK targets: see [data/admin-sdk/VERSION.md](data/admin-sdk/VERSION.md)
 <!-- docs-version:end -->
 
 ## What You Can Do
@@ -97,6 +97,7 @@ Once installed, just talk to Claude Code naturally. The plugin handles the rest.
 | `/snapend-status` | Check the health, state, and details of a Snapend |
 | `/byogs-publish` | Publish a custom game server image to Snapser |
 | `/test-fleet-e2e` | Deploy and test a game server fleet end-to-end |
+| `/run-batch-job` | Publish a Jobs worker and run it across every user (migrations, backfills, cleanups) |
 | `/create-application` | Create a new Snapser application space |
 | `/generate-byosnap-profile` | Generate or edit a BYOSnap profile JSON file |
 | `/setup-snapctl` | Install the Snapser CLI and log in |

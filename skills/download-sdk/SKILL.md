@@ -82,12 +82,13 @@ Supported formats: `json` (always use JSON — YAML currently has a long-integer
 
 Some SDK formats support an optional HTTP library choice. Ask the user **only** if their chosen format is one of these:
 
+<!-- TS-FETCH-DEPRECATED: fetch temporarily hidden; restore next release. Was: web-ts/ts = `axios`, `fetch` -->
 | Format | Supported `--http-lib` values |
 |--------|-------------------------------|
 | `unity` | `httpclient`, `unitywebrequest`, `restsharp` |
 | `csharp` | `httpclient`, `restsharp` |
-| `web-ts` | `axios`, `fetch` |
-| `ts` | `axios`, `fetch` |
+| `web-ts` | `axios` |
+| `ts` | `axios` |
 
 If the user's format is not in this list, skip this step — the `--http-lib` flag is not needed.
 

@@ -3,7 +3,7 @@
 
 # Snapser Documentation — Index
 
-Every Snapser documentation page bundled in this plugin — 202 files, with the topic each one covers. Read this first to pick the file that answers
+Every Snapser documentation page bundled in this plugin — 205 files, with the topic each one covers. Read this first to pick the file that answers
 the question, then read that file. Do not grep the whole folder, and never
 search the web for a Snapser answer — the docs are all here.
 
@@ -164,6 +164,9 @@ page; this file is the map.
 | `data/docs/infra/snaps/inventory/config-tools/items.mdx` | Inventory Items |
 | `data/docs/infra/snaps/inventory/config-tools/one-time-grants.mdx` | One Time Grants |
 | `data/docs/infra/snaps/inventory/index.mdx` | Inventory |
+| `data/docs/infra/snaps/jobs/config-tools/jobs.mdx` | Jobs |
+| `data/docs/infra/snaps/jobs/config-tools/runs.mdx` | Runs |
+| `data/docs/infra/snaps/jobs/index.mdx` | Jobs |
 | `data/docs/infra/snaps/kws/config-tools/permissions.mdx` | KWS Permissions |
 | `data/docs/infra/snaps/kws/config-tools/setup.mdx` | KWS Setup |
 | `data/docs/infra/snaps/kws/index.mdx` | Kids Web Service (KWS) |

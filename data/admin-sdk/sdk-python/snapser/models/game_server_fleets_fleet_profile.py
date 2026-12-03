@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from snapser.models.game_server_fleets_env_param import GameServerFleetsEnvParam
+from snapser.models.game_server_fleets_region_override import GameServerFleetsRegionOverride
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -35,8 +36,9 @@ class GameServerFleetsFleetProfile(BaseModel):
     max_replicas: Optional[StrictInt] = Field(default=None, description="Maximum number of replicas")
     memory: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Memory allocation in GiB (0.05-4)")
     min_replicas: Optional[StrictInt] = Field(default=None, description="Minimum number of replicas")
+    region_overrides: Optional[List[GameServerFleetsRegionOverride]] = Field(default=None, description="Values that replace the profile values in one region")
     regions: List[StrictStr] = Field(description="Regions the fleet is deployed to")
-    __properties: ClassVar[List[str]] = ["args", "buffer", "cmd", "cpu", "env_params", "max_replicas", "memory", "min_replicas", "regions"]
+    __properties: ClassVar[List[str]] = ["args", "buffer", "cmd", "cpu", "env_params", "max_replicas", "memory", "min_replicas", "region_overrides", "regions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +86,13 @@ class GameServerFleetsFleetProfile(BaseModel):
                 if _item_env_params:
                     _items.append(_item_env_params.to_dict())
             _dict['env_params'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in region_overrides (list)
+        _items = []
+        if self.region_overrides:
+            for _item_region_overrides in self.region_overrides:
+                if _item_region_overrides:
+                    _items.append(_item_region_overrides.to_dict())
+            _dict['region_overrides'] = _items
         return _dict
 
     @classmethod
@@ -104,6 +113,7 @@ class GameServerFleetsFleetProfile(BaseModel):
             "max_replicas": obj.get("max_replicas"),
             "memory": obj.get("memory"),
             "min_replicas": obj.get("min_replicas"),
+            "region_overrides": [GameServerFleetsRegionOverride.from_dict(_item) for _item in obj["region_overrides"]] if obj.get("region_overrides") is not None else None,
             "regions": obj.get("regions")
         })
         return _obj

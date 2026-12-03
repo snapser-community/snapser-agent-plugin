@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -32,13 +32,14 @@ class LeaderboardsCreateLeaderboardRequest(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Human-readable description of the leaderboard")
     duration: Optional[Int64] = Field(default=None, description="Length of one recurrence period, measured in `time_unit`. Zero means non-recurring")
     name: StrictStr = Field(description="Name of the leaderboard, unique within the snapend")
+    retained_periods: Optional[Int64] = Field(default=None, description="Number of previous periods to keep for a recurring leaderboard. 0 keeps all periods.")
     scope: Optional[StrictStr] = Field(default=None, description="Visibility scope: internal or external")
     sort: Optional[StrictStr] = Field(default=None, description="Sort order: descending or ascending")
     start_time: Optional[Int64] = Field(default=None, description="Unix timestamp (seconds) marking the leaderboard's first recurrence")
     tiers: Optional[List[LeaderboardsTier]] = Field(default=None, description="Tier definitions for a tiered leaderboard. Empty for global leaderboards")
     time_unit: Optional[StrictStr] = Field(default=None, description="Unit for `duration`: hours, days, weeks, or months. Empty for non-recurring leaderboards")
     type: Optional[StrictStr] = Field(default=None, description="Leaderboard type: global (single sorted set) or tiered (bucketed per tier)")
-    __properties: ClassVar[List[str]] = ["behavior", "description", "duration", "name", "scope", "sort", "start_time", "tiers", "time_unit", "type"]
+    __properties: ClassVar[List[str]] = ["behavior", "description", "duration", "name", "retained_periods", "scope", "sort", "start_time", "tiers", "time_unit", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +103,7 @@ class LeaderboardsCreateLeaderboardRequest(BaseModel):
             "description": obj.get("description"),
             "duration": obj.get("duration"),
             "name": obj.get("name"),
+            "retained_periods": obj.get("retained_periods"),
             "scope": obj.get("scope"),
             "sort": obj.get("sort"),
             "start_time": obj.get("start_time"),

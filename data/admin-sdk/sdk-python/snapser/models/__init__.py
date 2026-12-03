@@ -2,7 +2,7 @@
 
 # flake8: noqa
 """
-    Admin SDK — 75d2091a-908d-4d6e-95a1-0d4aabe00829
+    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -13,6 +13,16 @@
 """  # noqa: E501
 
 # import models into model package
+from snapser.models.assets_asset import AssetsAsset
+from snapser.models.assets_bucket import AssetsBucket
+from snapser.models.assets_create_bucket_request import AssetsCreateBucketRequest
+from snapser.models.assets_create_bucket_response import AssetsCreateBucketResponse
+from snapser.models.assets_delete_app_assets_response import AssetsDeleteAppAssetsResponse
+from snapser.models.assets_delete_bucket_response import AssetsDeleteBucketResponse
+from snapser.models.assets_get_app_assets_response import AssetsGetAppAssetsResponse
+from snapser.models.assets_get_buckets_response import AssetsGetBucketsResponse
+from snapser.models.assets_service_update_bucket_body import AssetsServiceUpdateBucketBody
+from snapser.models.assets_update_bucket_response import AssetsUpdateBucketResponse
 from snapser.models.auth_admission_queue_bypass import AuthAdmissionQueueBypass
 from snapser.models.auth_admissions_queue_settings import AuthAdmissionsQueueSettings
 from snapser.models.auth_anon_login import AuthAnonLogin
@@ -116,6 +126,7 @@ from snapser.models.game_server_fleets_list_game_servers_response import GameSer
 from snapser.models.game_server_fleets_list_spec import GameServerFleetsListSpec
 from snapser.models.game_server_fleets_list_status import GameServerFleetsListStatus
 from snapser.models.game_server_fleets_region_list import GameServerFleetsRegionList
+from snapser.models.game_server_fleets_region_override import GameServerFleetsRegionOverride
 from snapser.models.game_server_fleets_service_allocate_game_server_body import GameServerFleetsServiceAllocateGameServerBody
 from snapser.models.game_server_fleets_service_update_fleet_body import GameServerFleetsServiceUpdateFleetBody
 from snapser.models.game_server_fleets_update_fleet_response import GameServerFleetsUpdateFleetResponse
@@ -197,6 +208,35 @@ from snapser.models.inventory_unlock_cost import InventoryUnlockCost
 from snapser.models.inventory_unlock_cost_type import InventoryUnlockCostType
 from snapser.models.inventory_update_discount_response import InventoryUpdateDiscountResponse
 from snapser.models.inventory_update_drop_table_response import InventoryUpdateDropTableResponse
+from snapser.models.jobs_create_job_request import JobsCreateJobRequest
+from snapser.models.jobs_delete_runs_response import JobsDeleteRunsResponse
+from snapser.models.jobs_env_var import JobsEnvVar
+from snapser.models.jobs_filter import JobsFilter
+from snapser.models.jobs_item_ids import JobsItemIds
+from snapser.models.jobs_job import JobsJob
+from snapser.models.jobs_list_jobs_response import JobsListJobsResponse
+from snapser.models.jobs_list_run_failures_response import JobsListRunFailuresResponse
+from snapser.models.jobs_list_runs_response import JobsListRunsResponse
+from snapser.models.jobs_overlap_policy import JobsOverlapPolicy
+from snapser.models.jobs_progress import JobsProgress
+from snapser.models.jobs_retry_policy import JobsRetryPolicy
+from snapser.models.jobs_run import JobsRun
+from snapser.models.jobs_run_failure import JobsRunFailure
+from snapser.models.jobs_run_kind import JobsRunKind
+from snapser.models.jobs_run_settings import JobsRunSettings
+from snapser.models.jobs_run_state import JobsRunState
+from snapser.models.jobs_run_trigger import JobsRunTrigger
+from snapser.models.jobs_service_cancel_run_body import JobsServiceCancelRunBody
+from snapser.models.jobs_service_pause_run_body import JobsServicePauseRunBody
+from snapser.models.jobs_service_rerun_failures_body import JobsServiceRerunFailuresBody
+from snapser.models.jobs_service_resume_run_body import JobsServiceResumeRunBody
+from snapser.models.jobs_service_start_run_body import JobsServiceStartRunBody
+from snapser.models.jobs_service_start_test_run_body import JobsServiceStartTestRunBody
+from snapser.models.jobs_service_tune_run_body import JobsServiceTuneRunBody
+from snapser.models.jobs_service_update_job_body import JobsServiceUpdateJobBody
+from snapser.models.jobs_source import JobsSource
+from snapser.models.jobs_worker_spec import JobsWorkerSpec
+from snapser.models.jobs_worker_status import JobsWorkerStatus
 from snapser.models.key_searchable_type import KeySearchableType
 from snapser.models.latency_filter_latency_step import LatencyFilterLatencyStep
 from snapser.models.leaderboards_create_leaderboard_request import LeaderboardsCreateLeaderboardRequest
