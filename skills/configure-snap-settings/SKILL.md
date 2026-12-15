@@ -80,16 +80,19 @@ method names.) Each call has the shape `<snap>_<action>(api_key, cluster_id, bod
 - `body` — a pydantic request model from `snapser/models/` where applicable; the
   environment scope (`dev`, `stage`, or `prod`) is usually a field on the body model
 
-**Base URL resolution — always do this, in order:**
+**Base URL resolution — always ask snapctl:**
 
-1. Check `~/.snapser/config` for a `PORTAL_ENDPOINT` entry (written by
-   `snapctl login --portal-endpoint` for enterprise/private deployments), e.g.
-   `PORTAL_ENDPOINT = https://gateway.snapser.example.com/snapser`.
-   If present, the host is `{PORTAL_ENDPOINT}/v1/snapser-api/clusters` — the
-   endpoint already includes the trailing `/snapser` segment.
-2. If absent, use the bundled SDK's baked-in default
-   (`https://gateway.snapser.com/snapser/v1/snapser-api/clusters` — the standard
-   production gateway).
+Run `snapctl -q whoami` (add `--profile <name>` if snapctl uses a profile). It prints
+one line of JSON on stdout. `data.base_url` is the portal endpoint that snapctl itself
+uses for this API key. The host for the SDK is `{base_url}/v1/snapser-api/clusters`.
+
+- snapctl picks `base_url` from the `PORTAL_ENDPOINT` of the profile (enterprise and
+  private deployments), or else from the environment of the API key. The URL already
+  ends with the portal segment (for example `/snapser`), which the server needs.
+- Do not hardcode a gateway, and do not rely on the SDK's baked-in default. The default
+  is correct for production keys only. A key for another environment then reaches the
+  wrong gateway, and every call fails.
+- `whoami` masks the key in its output, so the call is safe to run.
 
 The example script below implements this resolution.
 
@@ -106,7 +109,7 @@ key snapctl just used:
 **Never take the first key in the file.** The file can hold several profiles (other
 accounts, other environments); a key from the wrong one is rejected and nothing changes.
 Read it with `configparser`, by section — never with a regex over the whole file.
-`PORTAL_ENDPOINT` comes from the same section.
+Pass the same profile to `snapctl -q whoami`, so the key and the host agree.
 
 **Never hardcode the key in the script, and never echo or print it.**
 
@@ -115,7 +118,9 @@ Example — enable anonymous login on a dev Snapend:
 ```python
 # ./.snapser/configure.py
 import configparser
+import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -123,9 +128,9 @@ from snapser import ApiClient, Configuration
 from snapser.api.auth_service_api import AuthServiceApi
 from snapser.models.auth_enable_anon_login_request import AuthEnableAnonLoginRequest
 
-# Key + optional portal endpoint, resolved the way snapctl resolves them:
+# Key, resolved the way snapctl resolves it:
 # SNAPSER_API_KEY env var, else the [default] section of the config file
-# (SNAPSER_CONFIG_PATH, else ~/.snapser/config). Pass PROFILE only if snapctl used --profile.
+# (SNAPSER_CONFIG_PATH, else ~/.snapser/config). Set PROFILE only if snapctl used --profile.
 PROFILE = None
 section = "default" if PROFILE in (None, "", "default") else f"profile {PROFILE}"
 config_path = Path(os.environ.get("SNAPSER_CONFIG_PATH") or Path.home() / ".snapser" / "config")
@@ -134,14 +139,12 @@ cfg.read(config_path, encoding="utf-8-sig")
 api_key = os.environ.get("SNAPSER_API_KEY") or cfg.get(section, "SNAPSER_API_KEY", fallback=None, raw=True)
 if not api_key:
     sys.exit(f"No SNAPSER_API_KEY in [{section}] of {config_path} — run `snapctl login`.")
-portal = os.environ.get("PORTAL_ENDPOINT") or cfg.get(section, "PORTAL_ENDPOINT", fallback=None, raw=True)
 
-# Base URL: PORTAL_ENDPOINT (enterprise) wins; else the SDK's baked-in default
-config = (
-    Configuration(host=f"{portal.rstrip('/')}/v1/snapser-api/clusters")
-    if portal
-    else Configuration()
-)
+# Base URL: ask snapctl, so the script uses the same portal endpoint as snapctl
+whoami_cmd = ["snapctl", "-q", "whoami"] + (["--profile", PROFILE] if section != "default" else [])
+whoami = subprocess.run(whoami_cmd, capture_output=True, text=True, check=True)
+base_url = json.loads(whoami.stdout)["data"]["base_url"]
+config = Configuration(host=f"{base_url.rstrip('/')}/v1/snapser-api/clusters")
 
 snapend_id = sys.argv[1]  # pass the Snapend id on the CLI
 
@@ -184,8 +187,9 @@ Work through these in order:
 1. **pydantic ValidationError** — local input mistake; the request was never sent. Fix
    the field or type named in the error. Check the cheat sheet for the field's
    constraints (enums, required-on-PUT, `*_64` variants).
-2. **404 "no Route matched"** — almost always the base URL missing the `/snapser`
-   segment (Phase 2). Fix the host first.
+2. **404 "no Route matched"** — almost always a host that does not come from
+   `snapctl -q whoami`, or that has lost the portal segment (for example `/snapser`).
+   Get the host from `whoami` again (Phase 2), then retry.
 3. **Other 404s / 400s with unknown-field or unknown-route flavor** — likely a snap
    version mismatch. The bundled SDK targets the snap versions in
    `data/admin-sdk/VERSION.md`. Check what's deployed:

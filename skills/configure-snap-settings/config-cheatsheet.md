@@ -18,12 +18,14 @@ near the end.
 
 ## Cross-cutting (applies to every snap)
 
-- **Base URL needs the `/snapser` segment** or the server 404s ("no Route
-  matched"). Resolution order: `PORTAL_ENDPOINT` from `~/.snapser/config` (+
-  `/v1/snapser-api/clusters`) if present, else the bundled SDK's default
-  (`https://gateway.snapser.com/snapser/v1/snapser-api/clusters`). Note: SDKs
-  freshly downloaded via `snapctl admin-sdk download` may carry a wrong default
-  host — always apply the same resolution.
+- **Get the base URL from `snapctl -q whoami`** (`data.base_url`, plus
+  `/v1/snapser-api/clusters`). snapctl resolves it from the profile's
+  `PORTAL_ENDPOINT` or from the API key's environment. A hardcoded gateway or the
+  SDK's baked-in default is correct for production keys only; a key for another
+  environment then fails on every call. The URL must keep its portal segment
+  (for example `/snapser`), or the server 404s ("no Route matched"). SDKs from
+  `snapctl admin-sdk download` carry their own default — pass the host explicitly
+  there too.
 - **Method names have no `admin` infix.** It's `leaderboards_create_leaderboard`,
   not `leaderboards_admin_create_leaderboard`.
 - **int64 fields travel as JSON strings on the wire** (proto3 JSON). The SDK's
