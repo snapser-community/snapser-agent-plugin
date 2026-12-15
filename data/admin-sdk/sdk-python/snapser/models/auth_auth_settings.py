@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
+    Admin SDK — d29e0d4d-8940-426b-b778-c7da4a003c6c
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -37,6 +37,7 @@ from snapser.models.auth_user_auth_restriction import AuthUserAuthRestriction
 from snapser.models.auth_username_password_login import AuthUsernamePasswordLogin
 from snapser.models.auth_x_login import AuthXLogin
 from snapser.models.auth_xbox_login import AuthXboxLogin
+from snapser.models.auth_xsolla_login import AuthXsollaLogin
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -69,7 +70,8 @@ class AuthAuthSettings(BaseModel):
     username_password: Optional[AuthUsernamePasswordLogin] = None
     x: Optional[AuthXLogin] = None
     xbox: Optional[AuthXboxLogin] = None
-    __properties: ClassVar[List[str]] = ["anon", "api_keys", "app_auth", "app_verify", "apple", "disable_user_creation", "discord", "email", "email_password", "epic", "facebook", "fixed_rate_limiter_settings", "google", "password", "processing_report_retention_seconds", "resolved_report_retention_seconds", "session_inactivity_timeout", "session_token_validity", "single_session_per_user", "steam", "unprocessed_report_retention_seconds", "user_auth_restrictions", "username_password", "x", "xbox"]
+    xsolla: Optional[AuthXsollaLogin] = None
+    __properties: ClassVar[List[str]] = ["anon", "api_keys", "app_auth", "app_verify", "apple", "disable_user_creation", "discord", "email", "email_password", "epic", "facebook", "fixed_rate_limiter_settings", "google", "password", "processing_report_retention_seconds", "resolved_report_retention_seconds", "session_inactivity_timeout", "session_token_validity", "single_session_per_user", "steam", "unprocessed_report_retention_seconds", "user_auth_restrictions", "username_password", "x", "xbox", "xsolla"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -196,6 +198,9 @@ class AuthAuthSettings(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of xbox
         if self.xbox:
             _dict['xbox'] = self.xbox.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of xsolla
+        if self.xsolla:
+            _dict['xsolla'] = self.xsolla.to_dict()
         return _dict
 
     @classmethod
@@ -232,7 +237,8 @@ class AuthAuthSettings(BaseModel):
             "user_auth_restrictions": [AuthUserAuthRestriction.from_dict(_item) for _item in obj["user_auth_restrictions"]] if obj.get("user_auth_restrictions") is not None else None,
             "username_password": AuthUsernamePasswordLogin.from_dict(obj["username_password"]) if obj.get("username_password") is not None else None,
             "x": AuthXLogin.from_dict(obj["x"]) if obj.get("x") is not None else None,
-            "xbox": AuthXboxLogin.from_dict(obj["xbox"]) if obj.get("xbox") is not None else None
+            "xbox": AuthXboxLogin.from_dict(obj["xbox"]) if obj.get("xbox") is not None else None,
+            "xsolla": AuthXsollaLogin.from_dict(obj["xsolla"]) if obj.get("xsolla") is not None else None
         })
         return _obj
 
