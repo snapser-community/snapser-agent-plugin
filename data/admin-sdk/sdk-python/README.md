@@ -66,18 +66,18 @@ configuration = snapser.Configuration(
 # Enter a context with an instance of the API client
 with snapser.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = snapser.AssetsServiceApi(api_client)
+    api_instance = snapser.AnalyticsServiceApi(api_client)
     api_key = 'api_key_example' # str | API key issued from the Snapser portal under Developer Center → API Keys. Required on every Admin SDK call.
     cluster_id = 'cluster_id_example' # str | Target Snapend cluster ID — selected at call time so the same Admin SDK can target any cluster in the game.
-    body = snapser.AssetsCreateBucketRequest() # AssetsCreateBucketRequest | 
+    body = snapser.AnalyticsCreateEventRequest() # AnalyticsCreateEventRequest |
 
     try:
-        # Create bucket
-        api_response = api_instance.assets_create_bucket(api_key, cluster_id, body)
-        print("The response of AssetsServiceApi->assets_create_bucket:\n")
+        # Create event
+        api_response = api_instance.analytics_create_event(api_key, cluster_id, body)
+        print("The response of AnalyticsServiceApi->analytics_create_event:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AssetsServiceApi->assets_create_bucket: %s\n" % e)
+        print("Exception when calling AnalyticsServiceApi->analytics_create_event: %s\n" % e)
 
 ```
 
@@ -87,6 +87,10 @@ All URIs are relative to *https://gateway.snapser.com/snapser/v1/snapser-api/clu
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AnalyticsServiceApi* | [**analytics_create_event**](docs/AnalyticsServiceApi.md#analytics_create_event) | **POST** /{cluster_id}/services/analytics/settings/events | Create event
+*AnalyticsServiceApi* | [**analytics_delete_event**](docs/AnalyticsServiceApi.md#analytics_delete_event) | **DELETE** /{cluster_id}/services/analytics/settings/events/{event_name} | Delete event
+*AnalyticsServiceApi* | [**analytics_get_event**](docs/AnalyticsServiceApi.md#analytics_get_event) | **GET** /{cluster_id}/services/analytics/settings/events/{event_name} | Get event
+*AnalyticsServiceApi* | [**analytics_get_events**](docs/AnalyticsServiceApi.md#analytics_get_events) | **GET** /{cluster_id}/services/analytics/settings/events | Get events
 *AssetsServiceApi* | [**assets_create_bucket**](docs/AssetsServiceApi.md#assets_create_bucket) | **POST** /{cluster_id}/services/assets/settings/buckets | Create bucket
 *AssetsServiceApi* | [**assets_delete_app_assets_internal**](docs/AssetsServiceApi.md#assets_delete_app_assets_internal) | **DELETE** /{cluster_id}/services/assets/settings/app-assets | Delete app assets
 *AssetsServiceApi* | [**assets_delete_bucket**](docs/AssetsServiceApi.md#assets_delete_bucket) | **DELETE** /{cluster_id}/services/assets/settings/buckets/{bucket_id} | Delete bucket
@@ -107,6 +111,7 @@ Class | Method | HTTP request | Description
 *AuthServiceApi* | [**auth_delete_username_password_login**](docs/AuthServiceApi.md#auth_delete_username_password_login) | **DELETE** /{cluster_id}/services/auth/settings/username-password-login | Delete username/password login
 *AuthServiceApi* | [**auth_delete_x_login**](docs/AuthServiceApi.md#auth_delete_x_login) | **DELETE** /{cluster_id}/services/auth/settings/x-login | Delete X login
 *AuthServiceApi* | [**auth_delete_xbox_login**](docs/AuthServiceApi.md#auth_delete_xbox_login) | **DELETE** /{cluster_id}/services/auth/settings/xbox-login | Delete Xbox login
+*AuthServiceApi* | [**auth_delete_xsolla_login**](docs/AuthServiceApi.md#auth_delete_xsolla_login) | **DELETE** /{cluster_id}/services/auth/settings/xsolla-login | Delete Xsolla login
 *AuthServiceApi* | [**auth_disable_app_auth**](docs/AuthServiceApi.md#auth_disable_app_auth) | **DELETE** /{cluster_id}/services/auth/settings/app-auth | Disable app auth
 *AuthServiceApi* | [**auth_disable_app_verify**](docs/AuthServiceApi.md#auth_disable_app_verify) | **DELETE** /{cluster_id}/services/auth/settings/app-verify | Disable app verify
 *AuthServiceApi* | [**auth_enable_anon_login**](docs/AuthServiceApi.md#auth_enable_anon_login) | **PUT** /{cluster_id}/services/auth/settings/anon-login | Enable anonymous login
@@ -123,6 +128,7 @@ Class | Method | HTTP request | Description
 *AuthServiceApi* | [**auth_enable_username_password_login**](docs/AuthServiceApi.md#auth_enable_username_password_login) | **PUT** /{cluster_id}/services/auth/settings/username-password-login | Enable username/password login
 *AuthServiceApi* | [**auth_enable_x_login**](docs/AuthServiceApi.md#auth_enable_x_login) | **PUT** /{cluster_id}/services/auth/settings/x-login | Enable X login
 *AuthServiceApi* | [**auth_enable_xbox_login**](docs/AuthServiceApi.md#auth_enable_xbox_login) | **PUT** /{cluster_id}/services/auth/settings/xbox-login | Enable Xbox login
+*AuthServiceApi* | [**auth_enable_xsolla_login**](docs/AuthServiceApi.md#auth_enable_xsolla_login) | **PUT** /{cluster_id}/services/auth/settings/xsolla-login | Enable Xsolla login
 *AuthServiceApi* | [**auth_get_admissions_queue_settings**](docs/AuthServiceApi.md#auth_get_admissions_queue_settings) | **GET** /{cluster_id}/services/auth/settings/admissions-queue | Get admissions queue settings
 *AuthServiceApi* | [**auth_get_api_keys**](docs/AuthServiceApi.md#auth_get_api_keys) | **GET** /{cluster_id}/services/auth/settings/api-keys | Get API keys
 *AuthServiceApi* | [**auth_get_email_templates**](docs/AuthServiceApi.md#auth_get_email_templates) | **GET** /{cluster_id}/services/auth/settings/email-templates | Get email templates
@@ -140,6 +146,7 @@ Class | Method | HTTP request | Description
 *AuthServiceApi* | [**auth_toggle_username_password_login**](docs/AuthServiceApi.md#auth_toggle_username_password_login) | **PATCH** /{cluster_id}/services/auth/settings/username-password-login | Toggle username/password login
 *AuthServiceApi* | [**auth_toggle_x_login**](docs/AuthServiceApi.md#auth_toggle_x_login) | **PATCH** /{cluster_id}/services/auth/settings/x-login | Toggle X login
 *AuthServiceApi* | [**auth_toggle_xbox_login**](docs/AuthServiceApi.md#auth_toggle_xbox_login) | **PATCH** /{cluster_id}/services/auth/settings/xbox-login | Toggle Xbox login
+*AuthServiceApi* | [**auth_toggle_xsolla_login**](docs/AuthServiceApi.md#auth_toggle_xsolla_login) | **PATCH** /{cluster_id}/services/auth/settings/xsolla-login | Toggle Xsolla login
 *AuthServiceApi* | [**auth_update_admissions_queue_settings**](docs/AuthServiceApi.md#auth_update_admissions_queue_settings) | **PUT** /{cluster_id}/services/auth/settings/admissions-queue | Update admissions queue settings
 *AuthServiceApi* | [**auth_update_api_key**](docs/AuthServiceApi.md#auth_update_api_key) | **PATCH** /{cluster_id}/services/auth/settings/api-keys/{name} | Update API key
 *AuthServiceApi* | [**auth_update_email_template**](docs/AuthServiceApi.md#auth_update_email_template) | **POST** /{cluster_id}/services/auth/settings/email-templates | Update email template
@@ -236,25 +243,25 @@ Class | Method | HTTP request | Description
 *LobbiesServiceApi* | [**lobbies_get_settings**](docs/LobbiesServiceApi.md#lobbies_get_settings) | **GET** /{cluster_id}/services/lobbies/settings | Get lobbies settings
 *LobbiesServiceApi* | [**lobbies_update_settings**](docs/LobbiesServiceApi.md#lobbies_update_settings) | **POST** /{cluster_id}/services/lobbies/settings | Update lobbies settings
 *MatchmakingServiceApi* | [**matchmaking_create_match_profile**](docs/MatchmakingServiceApi.md#matchmaking_create_match_profile) | **POST** /{cluster_id}/services/matchmaking/settings/match_profiles | Create match profile
-*MatchmakingServiceApi* | [**matchmaking_create_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_create_simulator_scenario) | **POST** /{cluster_id}/services/matchmaking/settings/simulator/scenarios | 
+*MatchmakingServiceApi* | [**matchmaking_create_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_create_simulator_scenario) | **POST** /{cluster_id}/services/matchmaking/settings/simulator/scenarios |
 *MatchmakingServiceApi* | [**matchmaking_delete_backfill**](docs/MatchmakingServiceApi.md#matchmaking_delete_backfill) | **DELETE** /{cluster_id}/services/matchmaking/settings/backfills/{id} | Delete backfill
 *MatchmakingServiceApi* | [**matchmaking_delete_match_profile**](docs/MatchmakingServiceApi.md#matchmaking_delete_match_profile) | **DELETE** /{cluster_id}/services/matchmaking/settings/match_profiles/{id} | Delete match profile
-*MatchmakingServiceApi* | [**matchmaking_delete_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_delete_simulator_scenario) | **DELETE** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} | 
+*MatchmakingServiceApi* | [**matchmaking_delete_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_delete_simulator_scenario) | **DELETE** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} |
 *MatchmakingServiceApi* | [**matchmaking_get_match_profile**](docs/MatchmakingServiceApi.md#matchmaking_get_match_profile) | **GET** /{cluster_id}/services/matchmaking/settings/match_profiles/{id} | Get match profile
 *MatchmakingServiceApi* | [**matchmaking_get_matchmaking_settings**](docs/MatchmakingServiceApi.md#matchmaking_get_matchmaking_settings) | **GET** /{cluster_id}/services/matchmaking/settings | Get matchmaking settings
 *MatchmakingServiceApi* | [**matchmaking_get_matchmaking_settings2**](docs/MatchmakingServiceApi.md#matchmaking_get_matchmaking_settings2) | **GET** /{cluster_id}/services/matchmaking/settings/debug-config | Get matchmaking settings
-*MatchmakingServiceApi* | [**matchmaking_get_simulator_run**](docs/MatchmakingServiceApi.md#matchmaking_get_simulator_run) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/runs/{id} | 
-*MatchmakingServiceApi* | [**matchmaking_get_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_get_simulator_scenario) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} | 
-*MatchmakingServiceApi* | [**matchmaking_list_all_simulator_runs**](docs/MatchmakingServiceApi.md#matchmaking_list_all_simulator_runs) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/runs | 
+*MatchmakingServiceApi* | [**matchmaking_get_simulator_run**](docs/MatchmakingServiceApi.md#matchmaking_get_simulator_run) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/runs/{id} |
+*MatchmakingServiceApi* | [**matchmaking_get_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_get_simulator_scenario) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} |
+*MatchmakingServiceApi* | [**matchmaking_list_all_simulator_runs**](docs/MatchmakingServiceApi.md#matchmaking_list_all_simulator_runs) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/runs |
 *MatchmakingServiceApi* | [**matchmaking_list_match_profiles**](docs/MatchmakingServiceApi.md#matchmaking_list_match_profiles) | **GET** /{cluster_id}/services/matchmaking/settings/match_profiles | List match profiles
-*MatchmakingServiceApi* | [**matchmaking_list_simulator_runs**](docs/MatchmakingServiceApi.md#matchmaking_list_simulator_runs) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{scenario_id}/runs | 
-*MatchmakingServiceApi* | [**matchmaking_list_simulator_scenarios**](docs/MatchmakingServiceApi.md#matchmaking_list_simulator_scenarios) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios | 
-*MatchmakingServiceApi* | [**matchmaking_run_simulation**](docs/MatchmakingServiceApi.md#matchmaking_run_simulation) | **POST** /{cluster_id}/services/matchmaking/settings/simulator/run | 
+*MatchmakingServiceApi* | [**matchmaking_list_simulator_runs**](docs/MatchmakingServiceApi.md#matchmaking_list_simulator_runs) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{scenario_id}/runs |
+*MatchmakingServiceApi* | [**matchmaking_list_simulator_scenarios**](docs/MatchmakingServiceApi.md#matchmaking_list_simulator_scenarios) | **GET** /{cluster_id}/services/matchmaking/settings/simulator/scenarios |
+*MatchmakingServiceApi* | [**matchmaking_run_simulation**](docs/MatchmakingServiceApi.md#matchmaking_run_simulation) | **POST** /{cluster_id}/services/matchmaking/settings/simulator/run |
 *MatchmakingServiceApi* | [**matchmaking_start_simulation**](docs/MatchmakingServiceApi.md#matchmaking_start_simulation) | **POST** /{cluster_id}/services/matchmaking/settings/simulator/start | Starts a simulation in the background and returns its run id immediately. The run is recorded in state &#39;running&#39; and flips to &#39;completed&#39; or &#39;failed&#39;; poll GetSimulatorRun for the result.
 *MatchmakingServiceApi* | [**matchmaking_update_match_profile**](docs/MatchmakingServiceApi.md#matchmaking_update_match_profile) | **PATCH** /{cluster_id}/services/matchmaking/settings/match_profiles/{id} | Update match profile
 *MatchmakingServiceApi* | [**matchmaking_update_matchmaking_settings**](docs/MatchmakingServiceApi.md#matchmaking_update_matchmaking_settings) | **PUT** /{cluster_id}/services/matchmaking/settings | Update matchmaking settings
 *MatchmakingServiceApi* | [**matchmaking_update_matchmaking_settings2**](docs/MatchmakingServiceApi.md#matchmaking_update_matchmaking_settings2) | **PUT** /{cluster_id}/services/matchmaking/settings/debug-config | Update matchmaking settings
-*MatchmakingServiceApi* | [**matchmaking_update_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_update_simulator_scenario) | **PATCH** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} | 
+*MatchmakingServiceApi* | [**matchmaking_update_simulator_scenario**](docs/MatchmakingServiceApi.md#matchmaking_update_simulator_scenario) | **PATCH** /{cluster_id}/services/matchmaking/settings/simulator/scenarios/{id} |
 *PartiesServiceApi* | [**parties_get_settings**](docs/PartiesServiceApi.md#parties_get_settings) | **GET** /{cluster_id}/services/parties/settings | Get parties service settings
 *PartiesServiceApi* | [**parties_update_settings**](docs/PartiesServiceApi.md#parties_update_settings) | **POST** /{cluster_id}/services/parties/settings | Update parties service settings
 *ProfilesServiceApi* | [**profiles_add_key**](docs/ProfilesServiceApi.md#profiles_add_key) | **POST** /{cluster_id}/services/profiles/settings/keys | Add profile key
@@ -278,9 +285,11 @@ Class | Method | HTTP request | Description
 *QueuesServiceApi* | [**queues_get_queue**](docs/QueuesServiceApi.md#queues_get_queue) | **GET** /{cluster_id}/services/queues/settings/queues/{name} | Get a queue
 *QueuesServiceApi* | [**queues_list_dead_letters**](docs/QueuesServiceApi.md#queues_list_dead_letters) | **GET** /{cluster_id}/services/queues/settings/queues/{queue}/dlq | List dead-lettered messages
 *QueuesServiceApi* | [**queues_list_queues**](docs/QueuesServiceApi.md#queues_list_queues) | **GET** /{cluster_id}/services/queues/settings/queues | Get all queues
+*QueuesServiceApi* | [**queues_pause_queue**](docs/QueuesServiceApi.md#queues_pause_queue) | **PUT** /{cluster_id}/services/queues/settings/queues/{name}/pause | Pause a queue
 *QueuesServiceApi* | [**queues_purge_dead_letters**](docs/QueuesServiceApi.md#queues_purge_dead_letters) | **DELETE** /{cluster_id}/services/queues/settings/queues/{queue}/dlq | Clear dead-lettered messages
 *QueuesServiceApi* | [**queues_purge_queue**](docs/QueuesServiceApi.md#queues_purge_queue) | **POST** /{cluster_id}/services/queues/settings/queues/{name}/purge | Purge a queue
 *QueuesServiceApi* | [**queues_requeue_dead_letters**](docs/QueuesServiceApi.md#queues_requeue_dead_letters) | **POST** /{cluster_id}/services/queues/settings/queues/{queue}/dlq/requeue | Requeue dead-lettered messages
+*QueuesServiceApi* | [**queues_resume_queue**](docs/QueuesServiceApi.md#queues_resume_queue) | **DELETE** /{cluster_id}/services/queues/settings/queues/{name}/pause | Resume a queue
 *QueuesServiceApi* | [**queues_update_queue**](docs/QueuesServiceApi.md#queues_update_queue) | **PUT** /{cluster_id}/services/queues/settings/queues/{name} | Update a queue
 *RemoteConfigServiceApi* | [**remote_config_add_override**](docs/RemoteConfigServiceApi.md#remote_config_add_override) | **POST** /{cluster_id}/services/remote-config/settings/overrides | Add override
 *RemoteConfigServiceApi* | [**remote_config_add_override_users**](docs/RemoteConfigServiceApi.md#remote_config_add_override_users) | **POST** /{cluster_id}/services/remote-config/settings/overrides/{override_name}/users | Add override users
@@ -339,6 +348,11 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AnalyticsCreateEventRequest](docs/AnalyticsCreateEventRequest.md)
+ - [AnalyticsDeleteEventResponse](docs/AnalyticsDeleteEventResponse.md)
+ - [AnalyticsEvent](docs/AnalyticsEvent.md)
+ - [AnalyticsEventProperty](docs/AnalyticsEventProperty.md)
+ - [AnalyticsGetEventsResponse](docs/AnalyticsGetEventsResponse.md)
  - [AssetsAsset](docs/AssetsAsset.md)
  - [AssetsBucket](docs/AssetsBucket.md)
  - [AssetsCreateBucketRequest](docs/AssetsCreateBucketRequest.md)
@@ -383,6 +397,7 @@ Class | Method | HTTP request | Description
  - [AuthEnableUsernamePasswordLoginRequest](docs/AuthEnableUsernamePasswordLoginRequest.md)
  - [AuthEnableXLoginRequest](docs/AuthEnableXLoginRequest.md)
  - [AuthEnableXboxLoginRequest](docs/AuthEnableXboxLoginRequest.md)
+ - [AuthEnableXsollaLoginRequest](docs/AuthEnableXsollaLoginRequest.md)
  - [AuthEndpoints](docs/AuthEndpoints.md)
  - [AuthEpicLogin](docs/AuthEpicLogin.md)
  - [AuthFacebookLogin](docs/AuthFacebookLogin.md)
@@ -411,6 +426,7 @@ Class | Method | HTTP request | Description
  - [AuthToggleUsernamePasswordLoginRequest](docs/AuthToggleUsernamePasswordLoginRequest.md)
  - [AuthToggleXLoginRequest](docs/AuthToggleXLoginRequest.md)
  - [AuthToggleXboxLoginRequest](docs/AuthToggleXboxLoginRequest.md)
+ - [AuthToggleXsollaLoginRequest](docs/AuthToggleXsollaLoginRequest.md)
  - [AuthUpdateAdmissionsQueueSettingsRequest](docs/AuthUpdateAdmissionsQueueSettingsRequest.md)
  - [AuthUpdateApiKeyResponse](docs/AuthUpdateApiKeyResponse.md)
  - [AuthUpdateSessionTokenValidityRequest](docs/AuthUpdateSessionTokenValidityRequest.md)
@@ -421,6 +437,7 @@ Class | Method | HTTP request | Description
  - [AuthUsernamePasswordLogin](docs/AuthUsernamePasswordLogin.md)
  - [AuthXLogin](docs/AuthXLogin.md)
  - [AuthXboxLogin](docs/AuthXboxLogin.md)
+ - [AuthXsollaLogin](docs/AuthXsollaLogin.md)
  - [ExperimentsCreateExclusionGroupRequest](docs/ExperimentsCreateExclusionGroupRequest.md)
  - [ExperimentsCreateExperimentRequest](docs/ExperimentsCreateExperimentRequest.md)
  - [ExperimentsExclusionGroup](docs/ExperimentsExclusionGroup.md)

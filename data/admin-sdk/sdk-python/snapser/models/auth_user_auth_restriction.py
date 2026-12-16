@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
+    Admin SDK — d29e0d4d-8940-426b-b778-c7da4a003c6c
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -31,10 +31,11 @@ class AuthUserAuthRestriction(BaseModel):
     environment: StrictStr = Field(description="Environment scope: dev, stage, or prod")
     id: Optional[StrictInt] = Field(default=None, description="Server-assigned identifier for the restriction")
     method: StrictStr = Field(description="HTTP method the restriction applies to (for example GET, POST)")
+    operation_id: Optional[StrictStr] = Field(default=None, description="gRPC operation ID this restriction maps to (used to enforce restrictions on the hermes proxy path); empty if not yet mapped")
     path: StrictStr = Field(description="Path pattern the restriction applies to")
     snap_id: StrictStr = Field(description="Snap ID the restriction applies to")
     system: Optional[StrictBool] = Field(default=None, description="Whether the restriction is a system-managed entry")
-    __properties: ClassVar[List[str]] = ["created_at", "environment", "id", "method", "path", "snap_id", "system"]
+    __properties: ClassVar[List[str]] = ["created_at", "environment", "id", "method", "operation_id", "path", "snap_id", "system"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,6 +96,7 @@ class AuthUserAuthRestriction(BaseModel):
             "environment": obj.get("environment"),
             "id": obj.get("id"),
             "method": obj.get("method"),
+            "operation_id": obj.get("operation_id"),
             "path": obj.get("path"),
             "snap_id": obj.get("snap_id"),
             "system": obj.get("system")

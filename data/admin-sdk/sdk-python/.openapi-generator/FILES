@@ -11,6 +11,7 @@ setup.cfg
 setup.py
 snapser/__init__.py
 snapser/api/__init__.py
+snapser/api/analytics_service_api.py
 snapser/api/assets_service_api.py
 snapser/api/auth_service_api.py
 snapser/api/experiments_service_api.py
@@ -37,6 +38,11 @@ snapser/configuration.py
 snapser/exceptions.py
 snapser/int64.py
 snapser/models/__init__.py
+snapser/models/analytics_create_event_request.py
+snapser/models/analytics_delete_event_response.py
+snapser/models/analytics_event.py
+snapser/models/analytics_event_property.py
+snapser/models/analytics_get_events_response.py
 snapser/models/assets_asset.py
 snapser/models/assets_bucket.py
 snapser/models/assets_create_bucket_request.py
@@ -81,6 +87,7 @@ snapser/models/auth_enable_steam_login_request.py
 snapser/models/auth_enable_username_password_login_request.py
 snapser/models/auth_enable_x_login_request.py
 snapser/models/auth_enable_xbox_login_request.py
+snapser/models/auth_enable_xsolla_login_request.py
 snapser/models/auth_endpoints.py
 snapser/models/auth_epic_login.py
 snapser/models/auth_facebook_login.py
@@ -109,6 +116,7 @@ snapser/models/auth_toggle_steam_login_request.py
 snapser/models/auth_toggle_username_password_login_request.py
 snapser/models/auth_toggle_x_login_request.py
 snapser/models/auth_toggle_xbox_login_request.py
+snapser/models/auth_toggle_xsolla_login_request.py
 snapser/models/auth_update_admissions_queue_settings_request.py
 snapser/models/auth_update_api_key_response.py
 snapser/models/auth_update_session_token_validity_request.py
@@ -119,6 +127,7 @@ snapser/models/auth_user_auth_restriction.py
 snapser/models/auth_username_password_login.py
 snapser/models/auth_x_login.py
 snapser/models/auth_xbox_login.py
+snapser/models/auth_xsolla_login.py
 snapser/models/experiments_create_exclusion_group_request.py
 snapser/models/experiments_create_experiment_request.py
 snapser/models/experiments_exclusion_group.py

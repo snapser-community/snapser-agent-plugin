@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
+    Admin SDK — d29e0d4d-8940-426b-b778-c7da4a003c6c
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -38,11 +38,13 @@ class QueuesQueue(BaseModel):
     created_at: Optional[StrictStr] = Field(default=None, description="Creation time, unix seconds")
     dequeue_rate: Optional[QueuesDequeueRate] = None
     name: StrictStr = Field(description="Queue name, unique within the cluster")
+    paused: Optional[StrictBool] = Field(default=None, description="True when the queue is paused: it hands out no messages and still accepts enqueues. Read-only; use the pause and resume endpoints")
+    paused_at: Optional[StrictStr] = Field(default=None, description="Pause start time, unix seconds. 0 when not paused")
     stats: Optional[QueuesQueueStats] = None
     ttl: Optional[QueuesQueueTtl] = None
     type: Optional[QueuesQueueType] = QueuesQueueType.QUEUE_TYPE_STANDARD
     updated_at: Optional[StrictStr] = Field(default=None, description="Last update time, unix seconds")
-    __properties: ClassVar[List[str]] = ["action", "auto_ack", "caps", "created_at", "dequeue_rate", "name", "stats", "ttl", "type", "updated_at"]
+    __properties: ClassVar[List[str]] = ["action", "auto_ack", "caps", "created_at", "dequeue_rate", "name", "paused", "paused_at", "stats", "ttl", "type", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -116,6 +118,8 @@ class QueuesQueue(BaseModel):
             "created_at": obj.get("created_at"),
             "dequeue_rate": QueuesDequeueRate.from_dict(obj["dequeue_rate"]) if obj.get("dequeue_rate") is not None else None,
             "name": obj.get("name"),
+            "paused": obj.get("paused"),
+            "paused_at": obj.get("paused_at"),
             "stats": QueuesQueueStats.from_dict(obj["stats"]) if obj.get("stats") is not None else None,
             "ttl": QueuesQueueTtl.from_dict(obj["ttl"]) if obj.get("ttl") is not None else None,
             "type": obj.get("type") if obj.get("type") is not None else QueuesQueueType.QUEUE_TYPE_STANDARD,

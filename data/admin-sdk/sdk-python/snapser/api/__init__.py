@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from snapser.api.analytics_service_api import AnalyticsServiceApi
 from snapser.api.assets_service_api import AssetsServiceApi
 from snapser.api.auth_service_api import AuthServiceApi
 from snapser.api.experiments_service_api import ExperimentsServiceApi

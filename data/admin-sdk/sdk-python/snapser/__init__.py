@@ -3,7 +3,7 @@
 # flake8: noqa
 
 """
-    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
+    Admin SDK — d29e0d4d-8940-426b-b778-c7da4a003c6c
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -18,6 +18,7 @@ __version__ = "1.0.0"
 
 # Define package exports
 __all__ = [
+    "AnalyticsServiceApi",
     "AssetsServiceApi",
     "AuthServiceApi",
     "ExperimentsServiceApi",
@@ -47,6 +48,11 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AnalyticsCreateEventRequest",
+    "AnalyticsDeleteEventResponse",
+    "AnalyticsEvent",
+    "AnalyticsEventProperty",
+    "AnalyticsGetEventsResponse",
     "AssetsAsset",
     "AssetsBucket",
     "AssetsCreateBucketRequest",
@@ -91,6 +97,7 @@ __all__ = [
     "AuthEnableUsernamePasswordLoginRequest",
     "AuthEnableXLoginRequest",
     "AuthEnableXboxLoginRequest",
+    "AuthEnableXsollaLoginRequest",
     "AuthEndpoints",
     "AuthEpicLogin",
     "AuthFacebookLogin",
@@ -119,6 +126,7 @@ __all__ = [
     "AuthToggleUsernamePasswordLoginRequest",
     "AuthToggleXLoginRequest",
     "AuthToggleXboxLoginRequest",
+    "AuthToggleXsollaLoginRequest",
     "AuthUpdateAdmissionsQueueSettingsRequest",
     "AuthUpdateApiKeyResponse",
     "AuthUpdateSessionTokenValidityRequest",
@@ -129,6 +137,7 @@ __all__ = [
     "AuthUsernamePasswordLogin",
     "AuthXLogin",
     "AuthXboxLogin",
+    "AuthXsollaLogin",
     "ExperimentsCreateExclusionGroupRequest",
     "ExperimentsCreateExperimentRequest",
     "ExperimentsExclusionGroup",
@@ -466,6 +475,7 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from snapser.api.analytics_service_api import AnalyticsServiceApi as AnalyticsServiceApi
 from snapser.api.assets_service_api import AssetsServiceApi as AssetsServiceApi
 from snapser.api.auth_service_api import AuthServiceApi as AuthServiceApi
 from snapser.api.experiments_service_api import ExperimentsServiceApi as ExperimentsServiceApi
@@ -499,6 +509,11 @@ from snapser.exceptions import ApiAttributeError as ApiAttributeError
 from snapser.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from snapser.models.analytics_create_event_request import AnalyticsCreateEventRequest as AnalyticsCreateEventRequest
+from snapser.models.analytics_delete_event_response import AnalyticsDeleteEventResponse as AnalyticsDeleteEventResponse
+from snapser.models.analytics_event import AnalyticsEvent as AnalyticsEvent
+from snapser.models.analytics_event_property import AnalyticsEventProperty as AnalyticsEventProperty
+from snapser.models.analytics_get_events_response import AnalyticsGetEventsResponse as AnalyticsGetEventsResponse
 from snapser.models.assets_asset import AssetsAsset as AssetsAsset
 from snapser.models.assets_bucket import AssetsBucket as AssetsBucket
 from snapser.models.assets_create_bucket_request import AssetsCreateBucketRequest as AssetsCreateBucketRequest
@@ -543,6 +558,7 @@ from snapser.models.auth_enable_steam_login_request import AuthEnableSteamLoginR
 from snapser.models.auth_enable_username_password_login_request import AuthEnableUsernamePasswordLoginRequest as AuthEnableUsernamePasswordLoginRequest
 from snapser.models.auth_enable_x_login_request import AuthEnableXLoginRequest as AuthEnableXLoginRequest
 from snapser.models.auth_enable_xbox_login_request import AuthEnableXboxLoginRequest as AuthEnableXboxLoginRequest
+from snapser.models.auth_enable_xsolla_login_request import AuthEnableXsollaLoginRequest as AuthEnableXsollaLoginRequest
 from snapser.models.auth_endpoints import AuthEndpoints as AuthEndpoints
 from snapser.models.auth_epic_login import AuthEpicLogin as AuthEpicLogin
 from snapser.models.auth_facebook_login import AuthFacebookLogin as AuthFacebookLogin
@@ -571,6 +587,7 @@ from snapser.models.auth_toggle_steam_login_request import AuthToggleSteamLoginR
 from snapser.models.auth_toggle_username_password_login_request import AuthToggleUsernamePasswordLoginRequest as AuthToggleUsernamePasswordLoginRequest
 from snapser.models.auth_toggle_x_login_request import AuthToggleXLoginRequest as AuthToggleXLoginRequest
 from snapser.models.auth_toggle_xbox_login_request import AuthToggleXboxLoginRequest as AuthToggleXboxLoginRequest
+from snapser.models.auth_toggle_xsolla_login_request import AuthToggleXsollaLoginRequest as AuthToggleXsollaLoginRequest
 from snapser.models.auth_update_admissions_queue_settings_request import AuthUpdateAdmissionsQueueSettingsRequest as AuthUpdateAdmissionsQueueSettingsRequest
 from snapser.models.auth_update_api_key_response import AuthUpdateApiKeyResponse as AuthUpdateApiKeyResponse
 from snapser.models.auth_update_session_token_validity_request import AuthUpdateSessionTokenValidityRequest as AuthUpdateSessionTokenValidityRequest
@@ -581,6 +598,7 @@ from snapser.models.auth_user_auth_restriction import AuthUserAuthRestriction as
 from snapser.models.auth_username_password_login import AuthUsernamePasswordLogin as AuthUsernamePasswordLogin
 from snapser.models.auth_x_login import AuthXLogin as AuthXLogin
 from snapser.models.auth_xbox_login import AuthXboxLogin as AuthXboxLogin
+from snapser.models.auth_xsolla_login import AuthXsollaLogin as AuthXsollaLogin
 from snapser.models.experiments_create_exclusion_group_request import ExperimentsCreateExclusionGroupRequest as ExperimentsCreateExclusionGroupRequest
 from snapser.models.experiments_create_experiment_request import ExperimentsCreateExperimentRequest as ExperimentsCreateExperimentRequest
 from snapser.models.experiments_exclusion_group import ExperimentsExclusionGroup as ExperimentsExclusionGroup

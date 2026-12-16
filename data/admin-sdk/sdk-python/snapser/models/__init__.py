@@ -2,7 +2,7 @@
 
 # flake8: noqa
 """
-    Admin SDK — e5ec957f-d2e5-44f1-83c9-4f204af2e25f
+    Admin SDK — d29e0d4d-8940-426b-b778-c7da4a003c6c
 
     Tooling SDK that calls into snapends via the Snapser portal admin forward route.
 
@@ -13,6 +13,11 @@
 """  # noqa: E501
 
 # import models into model package
+from snapser.models.analytics_create_event_request import AnalyticsCreateEventRequest
+from snapser.models.analytics_delete_event_response import AnalyticsDeleteEventResponse
+from snapser.models.analytics_event import AnalyticsEvent
+from snapser.models.analytics_event_property import AnalyticsEventProperty
+from snapser.models.analytics_get_events_response import AnalyticsGetEventsResponse
 from snapser.models.assets_asset import AssetsAsset
 from snapser.models.assets_bucket import AssetsBucket
 from snapser.models.assets_create_bucket_request import AssetsCreateBucketRequest
@@ -57,6 +62,7 @@ from snapser.models.auth_enable_steam_login_request import AuthEnableSteamLoginR
 from snapser.models.auth_enable_username_password_login_request import AuthEnableUsernamePasswordLoginRequest
 from snapser.models.auth_enable_x_login_request import AuthEnableXLoginRequest
 from snapser.models.auth_enable_xbox_login_request import AuthEnableXboxLoginRequest
+from snapser.models.auth_enable_xsolla_login_request import AuthEnableXsollaLoginRequest
 from snapser.models.auth_endpoints import AuthEndpoints
 from snapser.models.auth_epic_login import AuthEpicLogin
 from snapser.models.auth_facebook_login import AuthFacebookLogin
@@ -85,6 +91,7 @@ from snapser.models.auth_toggle_steam_login_request import AuthToggleSteamLoginR
 from snapser.models.auth_toggle_username_password_login_request import AuthToggleUsernamePasswordLoginRequest
 from snapser.models.auth_toggle_x_login_request import AuthToggleXLoginRequest
 from snapser.models.auth_toggle_xbox_login_request import AuthToggleXboxLoginRequest
+from snapser.models.auth_toggle_xsolla_login_request import AuthToggleXsollaLoginRequest
 from snapser.models.auth_update_admissions_queue_settings_request import AuthUpdateAdmissionsQueueSettingsRequest
 from snapser.models.auth_update_api_key_response import AuthUpdateApiKeyResponse
 from snapser.models.auth_update_session_token_validity_request import AuthUpdateSessionTokenValidityRequest
@@ -95,6 +102,7 @@ from snapser.models.auth_user_auth_restriction import AuthUserAuthRestriction
 from snapser.models.auth_username_password_login import AuthUsernamePasswordLogin
 from snapser.models.auth_x_login import AuthXLogin
 from snapser.models.auth_xbox_login import AuthXboxLogin
+from snapser.models.auth_xsolla_login import AuthXsollaLogin
 from snapser.models.experiments_create_exclusion_group_request import ExperimentsCreateExclusionGroupRequest
 from snapser.models.experiments_create_experiment_request import ExperimentsCreateExperimentRequest
 from snapser.models.experiments_exclusion_group import ExperimentsExclusionGroup
