@@ -3,7 +3,7 @@
 
 # Snapser Documentation — Index
 
-Every Snapser documentation page bundled in this plugin — 205 files, with the topic each one covers. Read this first to pick the file that answers
+Every Snapser documentation page bundled in this plugin — 206 files, with the topic each one covers. Read this first to pick the file that answers
 the question, then read that file. Do not grep the whole folder, and never
 search the web for a Snapser answer — the docs are all here.
 
@@ -127,6 +127,7 @@ page; this file is the map.
 | `data/docs/infra/snaps/auth/connectors/username-password.mdx` | Username Password Login |
 | `data/docs/infra/snaps/auth/connectors/x.mdx` | X Login |
 | `data/docs/infra/snaps/auth/connectors/xbox.mdx` | XBox Login |
+| `data/docs/infra/snaps/auth/connectors/xsolla.mdx` | Xsolla Login |
 | `data/docs/infra/snaps/auth/index.mdx` | Auth |
 | `data/docs/infra/snaps/chat/config-tools/direct_message.mdx` | User Chat |
 | `data/docs/infra/snaps/chat/config-tools/guild_chat.mdx` | Guilds Chat |

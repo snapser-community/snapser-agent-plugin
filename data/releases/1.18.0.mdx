@@ -1,6 +1,42 @@
 # 1.18.0
 ##### December 3, 2026
 
+## Breaking Changes
+
+Most of 1.18.0 is additive. The changes below are SDK-type fixes. The data on the wire is unchanged.
+
+### Admin SDK
+1. **Duration and size fields are now signed 64-bit integers**
+   - **Feature:** A type-correctness fix on existing fields. No payload changed.
+   - **Affected:** All languages and variants.
+   - **Change:** These fields changed from unsigned to signed 64-bit integers:
+     - `duration` — `LeaderboardsCreateLeaderboardRequest`, `LeaderboardsLeaderboard`, `LeaderboardsServiceUpdateLeaderboardBody`, `GuildsGuildLeaderboardSettings`, `GuildsInterGuildLeaderboardSettings`.
+     - `bucket_size` — `GuildsTier`, `LeaderboardsTier`.
+     - `cooldown_duration_seconds` and `period_duration` — `TrackablesStreakSetting`, `TrackablesCreateStreakSettingRequest`, `TrackablesServiceUpdateStreakSettingBody`.
+
+     Code that stored one of these in an unsigned variable, or passed an unsigned value into a constructor, no longer compiles. Switch those variables and arguments to the signed 64-bit type. In Go, the constructors `NewTrackablesStreakSetting`, `NewTrackablesCreateStreakSettingRequest`, and `NewTrackablesServiceUpdateStreakSettingBody` changed their `periodDuration` parameter from `uint64` to `int64`. The values still serialize as the same quoted-string numbers.
+2. **C# constructor argument order shifts on leaderboard models**
+   - **Feature:** [Previous periods to keep](#leaderboards) adds the `retainedPeriods` field.
+   - **Affected:** C# only (`sdk-csharp-httpclient`, `sdk-csharp-unitywebrequest`). Other languages use named or property arguments.
+   - **Change:** C# emits constructor parameters in alphabetical order, so `retainedPeriods` lands mid-list and pushes each later parameter over by one. The shift hits `LeaderboardsCreateLeaderboardRequest`, `LeaderboardsLeaderboard`, `LeaderboardsServiceUpdateLeaderboardBody`, and `LeaderboardsServicePatchLeaderboardBody`. Code that builds these models with positional arguments binds to the wrong parameter or fails to compile. Switch to named arguments or object initializers. Several of these models also carry the `duration` type change above.
+3. **C# constructor argument order shifts on the fleet profile model**
+   - **Feature:** [Region overrides](#game-server-fleets) adds the `regionOverrides` field.
+   - **Affected:** C# only (`sdk-csharp-httpclient`, `sdk-csharp-unitywebrequest`). Other languages use named or property arguments.
+   - **Change:** `regionOverrides` sorts before `regions` on `GameServerFleetsFleetProfile`, so `regions` moves from the 9th to the 10th positional argument. Code that builds the model with positional arguments binds to the wrong parameter or fails to compile. Switch to named arguments or object initializers.
+
+### Client SDK
+1. **Integer fields are now signed 64-bit**
+   - **Feature:** A type-correctness fix on existing fields. No payload changed.
+   - **Affected:** All languages and variants.
+   - **Change:** These fields changed from unsigned to signed 64-bit integers:
+     - `sequence` — `EventbusPublishByoEventResponse`. 
+     - `bucket_size` — `GuildsTier`, `LeaderboardsTier`.
+     - `suspend_for` — `SuspendUserRequest`.
+
+     Code that stored one of these in an unsigned variable, or passed an unsigned value into a constructor, no longer compiles. Switch those variables and arguments to the signed 64-bit type. In Go, the constructor `NewSuspendUserRequest` changed its `suspendFor` parameter from `uint64` to `int64`. The values still serialize as the same quoted-string numbers.
+
+---
+
 ## Spotlight
 1. **Jobs snap** — a new snap runs your own code over every user in your game. Write a small worker, publish it with `snapctl byojob publish`, and start a run. Snapser sends the user Ids to your worker in batches, retries failures, and tracks progress. See [Jobs](/docs/infra/snaps/jobs).
 2. **Enterprise command center** — Enterprise customers get their own Snapser command center. {/* REVIEW: no ticket or docs page. Add what it includes and a docs link. */}
@@ -78,7 +114,7 @@
 
 ### Commands
 #### BYOJob
-1. **`snapctl byojob`** — a new command group for the Jobs snap. `publish` uploads a worker image. `job-list`, `job-run`, and `job-test` list, start, and test jobs. `run-status`, `run-pause`, `run-resume`, `run-cancel`, `run-rerun-failures`, and `run-tune` follow and control a run. See [Snapctl](/docs/resources/cli).
+1. **`snapctl byojob`** — a new command group for the Jobs snap. `publish` uploads a worker image. `job-list`, `job-run`, and `job-test` list, start, and test jobs. `run-status`, `run-pause`, `run-resume`, `run-cancel`, `run-rerun-failures`, and `run-tune` follow and control a run. `run-failures` lists the users that failed in a run, or saves them as a CSV file, and `run-delete` deletes ended runs. See [Snapctl](/docs/resources/cli).
 
 #### Image Manager
 1. **`snapctl image-manager`** — lists and deletes your BYOSnap, BYOGs, and BYOJob images. `list-images` and `delete-images` take `--category byosnap`, `byogs`, or `byojob`. The command refuses to delete an image that a Snapend, fleet, or job uses. It exits `142` on a refused delete.
@@ -88,5 +124,6 @@
 </Warning>
 
 #### BYOSnap and BYOGs
-1. **`--build-arg`** — `byosnap publish`, `byosnap sync`, `byogs publish`, and `byogs sync` accept `--build-arg KEY=VALUE` and pass it to `docker build`. Repeat the flag for more args. Build args stay in the image history, so use `--secrets` for secrets.
+1. **`--build-arg`** — `byosnap publish`, `byosnap sync`, `byosnap direct-deploy`, `byogs publish`, and `byogs sync` accept `--build-arg KEY=VALUE` and pass it to `docker build`. Repeat the flag for more args. Build args stay in the image history, so use `--secrets` for secrets.
 2. **Fleet settings after an image update** — an update of a fleet image with `snapctl` set the server rotation, counters, and lists of the fleet back to empty. Fixed.
+3. **`--secrets` with spaces** — on macOS and Linux, a `--secrets` value with spaces or shell characters was split by the shell before it reached `docker build`. Values now pass through as written.

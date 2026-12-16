@@ -1824,7 +1824,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be appended",
+            "description" : "Fragments to be appended (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
@@ -1882,7 +1882,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be prepended",
+            "description" : "Fragments to be prepended (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
@@ -1955,7 +1955,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be upserted",
+            "description" : "Fragments to be upserted (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
@@ -1991,7 +1991,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be appended",
+            "description" : "Fragments to be appended (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
@@ -3120,7 +3120,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be prepended",
+            "description" : "Fragments to be prepended (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
@@ -3292,7 +3292,7 @@
             "type" : "string"
           },
           "updates" : {
-            "description" : "Fragments to be upserted",
+            "description" : "Fragments to be upserted (16 max)",
             "items" : {
               "$ref" : "#/components/schemas/storageJsonFragment"
             },
