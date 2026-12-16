@@ -1,0 +1,607 @@
+export const description = 'Auth'
+
+# Xsolla Login
+
+Click here to view all Auth Snap [connectors](/docs/infra/snaps/auth/connectors).
+
+## Overview
+
+Xsolla Login is a connector that lets players sign in to your game with their Xsolla account.
+Your game client gets a user token from [Xsolla Login](https://developers.xsolla.com/doc/login/) and sends the token to the Auth Snap.
+The Auth Snap confirms the token with Xsolla and gives back a Snapser user ID and a session token.
+
+<Note>
+The Xsolla connector needs Auth Snap **v1.19.0** or later.
+</Note>
+
+## Setup Requirements
+
+### Step 1: Create an Xsolla Login project
+
+* Sign in to the [Xsolla Publisher Account](https://publisher.xsolla.com/) and open your project.
+* Go to **Players > Login** and create a **Standard Login project**.
+* Add a Callback URL to the Login project. Xsolla sends the player to this URL after sign-in.
+* Copy the **Login ID** of the Login project. The Login ID is a UUID.
+
+<Note>
+The Login ID is not the numeric Project ID of your Xsolla project. The connector accepts only the Login ID.
+</Note>
+
+## How it works
+
+To use Xsolla Login, configure the connector in the Auth Configuration, Connector tool. Then:
+
+1. Add the Xsolla Login flow to your game client.
+1. The player signs in with the Xsolla UI.
+1. Xsolla gives your client a user token. The token is a JSON Web Token (JWT).
+1. Your client sends the token to the Auth Snap with the `XsollaLogin` API.
+
+Your `XsollaLogin` API call looks like this:
+
+```json
+{
+  "token": "string",
+  "create_user": true
+}
+```
+
+The Auth Snap then does these checks:
+
+1. The Auth Snap reads the `xsolla_login_project_id` claim of the token. The claim must be equal to the Login Project ID of the connector.
+1. The Auth Snap sends the token to Xsolla. Xsolla confirms the signature and the lifetime of the token.
+1. The Auth Snap logs the player in. The Xsolla user ID (the `sub` claim) identifies the player.
+
+A token from a different Xsolla Login project always fails. The Auth Snap stores only the Xsolla user ID. It does not store the email address or the user name from the token.
+
+You can either:
+
+* Start users as anonymous and upgrade to Xsolla login later.
+* Or directly begin the session with Xsolla login.
+
+Details below.
+
+## Configuration Tool
+
+The Xsolla Login configuration tool requires:
+
+### Credentials
+
+Open your Xsolla Publisher Account to get this value:
+
+1. **Login Project ID** – The Login ID of your Xsolla Login project. This value is a UUID.
+
+The connector needs no client secret.
+
+## Integration with Xsolla Login
+
+Xsolla has SDKs for [Unity](https://developers.xsolla.com/sdk/unity/) and [Unreal Engine](https://developers.xsolla.com/sdk/unreal-engine/). You can also use the Xsolla Login widget in a web view.
+
+### Unity Integration
+
+To integrate Xsolla login in Unity:
+
+1. Add the Xsolla SDK for Unity to your project and set your Login ID.
+2. Let the player sign in with the Xsolla UI.
+3. Read the user token (JWT) from the Xsolla SDK.
+4. Send the token to the Auth Snap with the `XsollaLogin` API.
+
+### Unreal Engine Integration
+
+To integrate Xsolla login in Unreal Engine:
+
+1. Add the Xsolla SDK for Unreal Engine to your project and set your Login ID.
+2. Let the player sign in with the Xsolla UI.
+3. Read the user token (JWT) from the Xsolla SDK.
+4. Send the token to the Auth Snap with the `XsollaLogin` API.
+
+## Usage
+
+Developers can begin with Anonymous login and later upgrade to Xsolla login, or begin directly with Xsolla login. Store the `user_id` and `session_token` returned from the Auth Snap to continue session-based gameplay or app experience.
+
+### Example
+
+1. App client calls `AnonLogin` with a unique device ID.
+2. Auth Snap returns:
+
+   * `user_id=abc123`
+   * `session_token=xyz789`
+3. User decides to link their account to Xsolla.
+4. Client starts the Xsolla Login flow and gets a user token from Xsolla.
+5. Client calls `XsollaLogin` with `create_user=true`.
+6. Auth Snap returns a new `user_id` + `session_token` tied to the Xsolla account.
+7. Use `AssociateLogins` to merge the two accounts.
+
+This ensures secure upgrades without exposing internal identifiers.
+
+## APIs
+
+<div className="apisTable">
+| API Name        | HTTP Method | API Description                          |
+| --------------- | ----------- | ---------------------------------------- |
+| [AssociateLogins](#associatelogins-api) | PUT         | Associates two logins via session tokens |
+| [AnonLogin](#anonlogin-api)       | PUT         | Anonymous user session creation          |
+| [XsollaLogin](#xsollalogin-api)     | PUT         | Logs in user with token from Xsolla      |
+</div>
+
+> **Note:** An Xsolla user token has a limited life. If the token is expired, get a new token from Xsolla and call `XsollaLogin` again.
+
+#### AssociateLogins API
+<CodeGroup title="Associates two logins based on their session tokens" tag="PUT" label="AssociateLogins">
+```csharp
+/// <summary>
+/// Associate Multiple Logins Associates two logins based on their session tokens
+/// </summary>
+/// <exception cref="Snapser.Client.ApiException">Thrown when fails to make API call</exception>
+/// <param name="body"></param>
+/// <returns>Object</returns>
+public Object AssociateLogins(AuthAssociateLoginsRequest body)
+{
+    Snapser.Client.ApiResponse<Object> localVarResponse = AssociateLoginsWithHttpInfo(body);
+    return localVarResponse.Data;
+}
+
+/// Snapser.Model for AuthAssociateLoginsRequest
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthAssociateLoginsRequest" /> class.
+/// </summary>
+/// <param name="discardUserToken">Token of the user to discard (required).</param>
+/// <param name="keepUserToken">Token of the user to keep (required).</param>
+public AuthAssociateLoginsRequest(string discardUserToken = default(string), string keepUserToken = default(string))
+{
+    // to ensure "discardUserToken" is required (not null)
+    if (discardUserToken == null)
+    {
+        throw new ArgumentNullException("discardUserToken is a required property for AuthAssociateLoginsRequest and cannot be null");
+    }
+    this.DiscardUserToken = discardUserToken;
+    // to ensure "keepUserToken" is required (not null)
+    if (keepUserToken == null)
+    {
+        throw new ArgumentNullException("keepUserToken is a required property for AuthAssociateLoginsRequest and cannot be null");
+    }
+    this.KeepUserToken = keepUserToken;
+}
+```
+```cpp
+// Request
+class SNAPSER_API SnapserAuthServiceApi::AssociateLoginsRequest : public Request
+{
+public:
+    virtual ~AssociateLoginsRequest() {}
+    void SetupHttpRequest(const FHttpRequestRef& HttpRequest) const final;
+    FString ComputePath() const final;
+
+    SnapserAuthAssociateLoginsRequest Body;
+};
+
+class SNAPSER_API SnapserAuthAssociateLoginsRequest : public Model
+{
+public:
+    virtual ~SnapserAuthAssociateLoginsRequest() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    /* Token of the user to discard */
+    FString DiscardUserToken;
+    /* Token of the user to keep */
+    FString KeepUserToken;
+};
+
+// Response
+class SNAPSER_API SnapserAuthServiceApi::AssociateLoginsResponse : public Response
+{
+public:
+    virtual ~AssociateLoginsResponse() {}
+    void SetHttpResponseCode(EHttpResponseCodes::Type InHttpResponseCode) final;
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+
+    TSharedPtr<FJsonObject> Content;
+};
+```
+```go
+// Coming soon
+```
+```python
+# Coming soon
+```
+</CodeGroup>
+#### AnonLogin API
+<CodeGroup title="Logs in the user with an arbitrary identifier specified and returns a session" tag="PUT" label="AnonLogin">
+```csharp
+/// <summary>
+/// Anonymous Login Logs in the user with an arbitrary identifier specified and returns a session
+/// </summary>
+/// <exception cref="Snapser.Client.ApiException">Thrown when fails to make API call</exception>
+/// <param name="body"></param>
+/// <returns>AuthAnonLoginResponse</returns>
+public AuthAnonLoginResponse AnonLogin(AuthAnonLoginRequest body)
+{
+    Snapser.Client.ApiResponse<AuthAnonLoginResponse> localVarResponse = AnonLoginWithHttpInfo(body);
+    return localVarResponse.Data;
+}
+
+/// Snapser.Model for AuthAnonLoginRequest
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthAnonLoginRequest" /> class.
+/// </summary>
+/// <param name="createUser">Whether to create a user, if it does not exist.</param>
+/// <param name="username">User&#39;s login ID (required).</param>
+public AuthAnonLoginRequest(bool createUser = default(bool), string username = default(string))
+{
+    // to ensure "username" is required (not null)
+    if (username == null)
+    {
+        throw new ArgumentNullException("username is a required property for AuthAnonLoginRequest and cannot be null");
+    }
+    this.Username = username;
+    this.CreateUser = createUser;
+}
+
+/// Snapser.Model for AuthAnonLoginResponse
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthAnonLoginResponse" /> class.
+/// </summary>
+/// <param name="user">user.</param>
+public AuthAnonLoginResponse(AuthUser user = default(AuthUser))
+{
+    this.User = user;
+}
+
+/// Snapser.Model for AuthUser
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthUser" /> class.
+/// </summary>
+/// <param name="created">Whether user was created or not.</param>
+/// <param name="createdAt">Unix timestamp of when the user was created.</param>
+/// <param name="firstLogin">Unix timestamp of when the user was first logged in.</param>
+/// <param name="id">User ID for the user.</param>
+/// <param name="isBanned">Whether user is banned or not.</param>
+/// <param name="isSuspended">Whether user is suspended or not.</param>
+/// <param name="isVerified">Whether user is verified or not.</param>
+/// <param name="loginTypes">Login types.</param>
+/// <param name="refreshedAt">Unix timestamp of when the session was last refreshed (If applicable).</param>
+/// <param name="sessionToken">Session token of the user (If applicable).</param>
+/// <param name="suspendedUntil">Unix timestamp of when the user is suspended until.</param>
+/// <param name="tags">Different tags attached to the user like flagged.</param>
+/// <param name="tokenValiditySeconds">Validity of the token in seconds (If applicable).</param>
+public AuthUser(bool created = default(bool), long createdAt = default(long), long firstLogin = default(long), string id = default(string), bool isBanned = default(bool), bool isSuspended = default(bool), bool isVerified = default(bool), List<AuthLoginTypeType> loginTypes = default(List<AuthLoginTypeType>), long refreshedAt = default(long), string sessionToken = default(string), long suspendedUntil = default(long), List<string> tags = default(List<string>), long tokenValiditySeconds = default(long))
+{
+    this.Created = created;
+    this.CreatedAt = createdAt;
+    this.FirstLogin = firstLogin;
+    this.Id = id;
+    this.IsBanned = isBanned;
+    this.IsSuspended = isSuspended;
+    this.IsVerified = isVerified;
+    this.LoginTypes = loginTypes;
+    this.RefreshedAt = refreshedAt;
+    this.SessionToken = sessionToken;
+    this.SuspendedUntil = suspendedUntil;
+    this.Tags = tags;
+    this.TokenValiditySeconds = tokenValiditySeconds;
+}
+```
+```cpp
+// Request
+class SNAPSER_API SnapserAuthServiceApi::AnonLoginRequest : public Request
+{
+public:
+    virtual ~AnonLoginRequest() {}
+    void SetupHttpRequest(const FHttpRequestRef& HttpRequest) const final;
+    FString ComputePath() const final;
+
+    SnapserAuthAnonLoginRequest Body;
+};
+
+class SNAPSER_API SnapserAuthAnonLoginRequest : public Model
+{
+public:
+    virtual ~SnapserAuthAnonLoginRequest() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    /* Whether to create a user, if it does not exist */
+    TOptional<bool> CreateUser;
+    /* User's login ID */
+    FString Username;
+};
+
+// Response
+class SNAPSER_API SnapserAuthServiceApi::AnonLoginResponse : public Response
+{
+public:
+    virtual ~AnonLoginResponse() {}
+    void SetHttpResponseCode(EHttpResponseCodes::Type InHttpResponseCode) final;
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+
+    SnapserAuthAnonLoginResponse Content;
+};
+
+class SNAPSER_API SnapserAuthAnonLoginResponse : public Model
+{
+public:
+    virtual ~SnapserAuthAnonLoginResponse() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    TOptional<SnapserAuthUser> User;
+};
+
+class SNAPSER_API SnapserAuthUser : public Model
+{
+public:
+    virtual ~SnapserAuthUser() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    /* Whether user was created or not */
+    TOptional<bool> Created;
+    /* Unix timestamp of when the user was created */
+    TOptional<int64> CreatedAt;
+    /* Unix timestamp of when the user was first logged in */
+    TOptional<int64> FirstLogin;
+    /* User ID for the user */
+    TOptional<FString> Id;
+    /* Whether user is banned or not */
+    TOptional<bool> IsBanned;
+    /* Whether user is suspended or not */
+    TOptional<bool> IsSuspended;
+    /* Whether user is verified or not */
+    TOptional<bool> IsVerified;
+    /* Login types */
+    TOptional<TArray<SnapserAuthLoginTypeType>> LoginTypes;
+    /* Unix timestamp of when the session was last refreshed (If applicable) */
+    TOptional<int64> RefreshedAt;
+    /* Session token of the user (If applicable) */
+    TOptional<FString> SessionToken;
+    /* Unix timestamp of when the user is suspended until */
+    TOptional<int64> SuspendedUntil;
+    /* Different tags attached to the user like flagged */
+    TOptional<TArray<FString>> Tags;
+    /* Validity of the token in seconds (If applicable) */
+    TOptional<int64> TokenValiditySeconds;
+};
+```
+```go
+// Coming soon
+```
+```python
+# Coming soon
+```
+</CodeGroup>
+
+#### XsollaLogin API
+<CodeGroup title="Logs in the user based on the Xsolla user token specified and returns a session" tag="PUT" label="XsollaLogin">
+```csharp
+/// <summary>
+/// Xsolla Login Logs in the user based on the Xsolla user token specified and returns a session
+/// </summary>
+/// <exception cref="Snapser.Client.ApiException">Thrown when fails to make API call</exception>
+/// <param name="body"></param>
+/// <returns>AuthXsollaLoginResponse</returns>
+public AuthXsollaLoginResponse XsollaLogin(AuthXsollaLoginRequest body)
+{
+    Snapser.Client.ApiResponse<AuthXsollaLoginResponse> localVarResponse = XsollaLoginWithHttpInfo(body);
+    return localVarResponse.Data;
+}
+
+/// Snapser.Model for AuthXsollaLoginRequest
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthXsollaLoginRequest" /> class.
+/// </summary>
+/// <param name="createUser">Whether to create a user, if it does not exist.</param>
+/// <param name="token">Xsolla user JWT that the client got from Xsolla Login (required).</param>
+public AuthXsollaLoginRequest(bool createUser = default(bool), string token = default(string))
+{
+    // to ensure "token" is required (not null)
+    if (token == null)
+    {
+        throw new ArgumentNullException("token is a required property for AuthXsollaLoginRequest and cannot be null");
+    }
+    this.Token = token;
+    this.CreateUser = createUser;
+}
+
+/// Snapser.Model for AuthXsollaLoginResponse
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthXsollaLoginResponse" /> class.
+/// </summary>
+/// <param name="user">user.</param>
+public AuthXsollaLoginResponse(AuthUser user = default(AuthUser))
+{
+    this.User = user;
+}
+
+/// Snapser.Model for AuthUser
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthUser" /> class.
+/// </summary>
+/// <param name="created">Whether user was created or not.</param>
+/// <param name="createdAt">Unix timestamp of when the user was created.</param>
+/// <param name="firstLogin">Unix timestamp of when the user was first logged in.</param>
+/// <param name="id">User ID for the user.</param>
+/// <param name="isBanned">Whether user is banned or not.</param>
+/// <param name="isSuspended">Whether user is suspended or not.</param>
+/// <param name="isVerified">Whether user is verified or not.</param>
+/// <param name="loginTypes">Login types.</param>
+/// <param name="logins">List of login IDs associated with the user.</param>
+/// <param name="refreshedAt">Unix timestamp of when the session was last refreshed (If applicable).</param>
+/// <param name="sessionToken">Session token of the user (If applicable).</param>
+/// <param name="suspendedUntil">Unix timestamp of when the user is suspended until.</param>
+/// <param name="tags">Different tags attached to the user like flagged.</param>
+/// <param name="tokenValiditySeconds">Validity of the token in seconds (If applicable).</param>
+public AuthUser(bool created = default(bool), long createdAt = default(long), long firstLogin = default(long), string id = default(string), bool isBanned = default(bool), bool isSuspended = default(bool), bool isVerified = default(bool), List<AuthLoginTypeType> loginTypes = default(List<AuthLoginTypeType>), List<AuthLoginId> logins = default(List<AuthLoginId>), long refreshedAt = default(long), string sessionToken = default(string), long suspendedUntil = default(long), List<string> tags = default(List<string>), long tokenValiditySeconds = default(long))
+{
+    this.Created = created;
+    this.CreatedAt = createdAt;
+    this.FirstLogin = firstLogin;
+    this.Id = id;
+    this.IsBanned = isBanned;
+    this.IsSuspended = isSuspended;
+    this.IsVerified = isVerified;
+    this.LoginTypes = loginTypes;
+    this.Logins = logins;
+    this.RefreshedAt = refreshedAt;
+    this.SessionToken = sessionToken;
+    this.SuspendedUntil = suspendedUntil;
+    this.Tags = tags;
+    this.TokenValiditySeconds = tokenValiditySeconds;
+}
+
+/// <summary>
+/// Initializes a new instance of the <see cref="AuthLoginId" /> class.
+/// </summary>
+/// <param name="id">id.</param>
+/// <param name="type">type.</param>
+public AuthLoginId(string id = default(string), AuthLoginTypeType? type = default(AuthLoginTypeType?))
+{
+    this.Id = id;
+    this.Type = type;
+}
+```
+```cpp
+/// Request
+class SNAPSER_API SnapserAuthServiceApi::XsollaLoginRequest : public Request
+{
+public:
+    virtual ~XsollaLoginRequest() {}
+    void SetupHttpRequest(const FHttpRequestRef& HttpRequest) const final;
+    FString ComputePath() const final;
+
+    SnapserAuthXsollaLoginRequest Body;
+};
+
+class SNAPSER_API SnapserAuthXsollaLoginRequest : public Model
+{
+public:
+    virtual ~SnapserAuthXsollaLoginRequest() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    /* Whether to create a user, if it does not exist */
+    TOptional<bool> CreateUser;
+    /* Xsolla user JWT that the client got from Xsolla Login */
+    FString Token;
+};
+
+/// Response
+class SNAPSER_API SnapserAuthServiceApi::XsollaLoginResponse : public Response
+{
+public:
+    virtual ~XsollaLoginResponse() {}
+    void SetHttpResponseCode(EHttpResponseCodes::Type InHttpResponseCode) final;
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+
+    SnapserAuthXsollaLoginResponse Content;
+};
+
+class SNAPSER_API SnapserAuthXsollaLoginResponse : public Model
+{
+public:
+    virtual ~SnapserAuthXsollaLoginResponse() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    TOptional<SnapserAuthUser> User;
+};
+
+class SNAPSER_API SnapserAuthUser : public Model
+{
+public:
+    virtual ~SnapserAuthUser() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    /* Whether user was created or not */
+    TOptional<bool> Created;
+    /* Unix timestamp of when the user was created */
+    TOptional<int64> CreatedAt;
+    /* Unix timestamp of when the user was first logged in */
+    TOptional<int64> FirstLogin;
+    /* User ID for the user */
+    TOptional<FString> Id;
+    /* Whether user is banned or not */
+    TOptional<bool> IsBanned;
+    /* Whether user is suspended or not */
+    TOptional<bool> IsSuspended;
+    /* Whether user is verified or not */
+    TOptional<bool> IsVerified;
+    /* Login types */
+    TOptional<TArray<SnapserAuthLoginTypeType>> LoginTypes;
+    /* List of login IDs associated with the user */
+    TOptional<TArray<SnapserAuthLoginId>> Logins;
+    /* Unix timestamp of when the session was last refreshed (If applicable) */
+    TOptional<int64> RefreshedAt;
+    /* Session token of the user (If applicable) */
+    TOptional<FString> SessionToken;
+    /* Unix timestamp of when the user is suspended until */
+    TOptional<int64> SuspendedUntil;
+    /* Different tags attached to the user like flagged */
+    TOptional<TArray<FString>> Tags;
+    /* Validity of the token in seconds (If applicable) */
+    TOptional<int64> TokenValiditySeconds;
+};
+
+class SNAPSER_API SnapserAuthLoginTypeType : public Model
+{
+public:
+    virtual ~SnapserAuthLoginTypeType() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    enum class Values
+    {
+        UnspecifiedLoginType,
+        Email,
+        Password,
+        Anon,
+        Facebook,
+        Google,
+        Apple,
+        Steam,
+        Xbox,
+        Epic,
+        App,
+        Discord,
+        EmailPassword,
+        UsernamePassword,
+        X,
+    };
+
+    Values Value;
+
+    static FString EnumToString(const Values& EnumValue);
+    static bool EnumFromString(const FString& EnumAsString, Values& EnumValue);
+};
+
+class SNAPSER_API SnapserAuthLoginId : public Model
+{
+public:
+    virtual ~SnapserAuthLoginId() {}
+    bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) final;
+    void WriteJson(JsonWriter& Writer) const final;
+
+    TOptional<FString> Id;
+    TOptional<SnapserAuthLoginTypeType> Type;
+};
+```
+```go
+// Coming soon
+```
+```python
+// Coming soon
+```
+</CodeGroup>
+
+## Error Codes
+
+| Code | HTTP Status | Meaning |
+| ---- | ----------- | ------- |
+| 1190 | 400 | Xsolla login is not enabled for this environment. |
+| 1191 | 500 | The Auth Snap could not confirm the token with Xsolla. Try again later. |
+| 3    | 400 | The token is invalid, expired, or from a different Xsolla Login project. |
+
+## See Also
+
+* [Xsolla Login Docs](https://developers.xsolla.com/doc/login/)
+* [Xsolla Login API](https://developers.xsolla.com/api/login/overview/)

@@ -1132,7 +1132,7 @@
           "required" : false,
           "schema" : {
             "default" : "UNSPECIFIED_LOGIN_TYPE",
-            "enum" : [ "UNSPECIFIED_LOGIN_TYPE", "EMAIL", "PASSWORD", "ANON", "FACEBOOK", "GOOGLE", "APPLE", "STEAM", "XBOX", "EPIC", "APP", "DISCORD", "EMAIL_PASSWORD", "USERNAME_PASSWORD", "X" ],
+            "enum" : [ "UNSPECIFIED_LOGIN_TYPE", "EMAIL", "PASSWORD", "ANON", "FACEBOOK", "GOOGLE", "APPLE", "STEAM", "XBOX", "EPIC", "APP", "DISCORD", "EMAIL_PASSWORD", "USERNAME_PASSWORD", "X", "XSOLLA" ],
             "type" : "string"
           },
           "style" : "form"
@@ -1439,7 +1439,7 @@
         "description" : "Search users by id or any connector login id. Supports EQUALS / NOT_EQUALS / LIKE / NOT_LIKE with offset/limit paging. If no filter is supplied, returns the newest users by created_at.",
         "operationId" : "SearchUsers",
         "parameters" : [ {
-          "description" : "Optional field to filter on. One of 'id', 'email', 'anon', 'apple', 'google', 'facebook', 'steam', 'xbox', 'epic', 'discord', 'x', 'username_password', 'email_password'. Value is optional in all cases — if omitted, returns all users (when key is 'id' or unset) or all users with the given login type. Operator is required only when value is set.",
+          "description" : "Optional field to filter on. One of 'id', 'email', 'anon', 'apple', 'google', 'facebook', 'steam', 'xbox', 'epic', 'discord', 'x', 'xsolla', 'username_password', 'email_password'. Value is optional in all cases — if omitted, returns all users (when key is 'id' or unset) or all users with the given login type. Operator is required only when value is set.",
           "explode" : true,
           "in" : "query",
           "name" : "key",
@@ -1656,6 +1656,39 @@
           }
         },
         "summary" : "X Login",
+        "tags" : [ "AuthService" ],
+        "x-codegen-request-body-name" : "body",
+        "x-snapser-auth-passthrough" : true,
+        "x-snapser-auth-types" : [ "user", "api-key", "internal" ]
+      }
+    },
+    "/v1/auth/xsolla/login" : {
+      "put" : {
+        "description" : "Logs in the user based on the Xsolla user token specified and returns a session",
+        "operationId" : "XsollaLogin",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/authXsollaLoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/authXsollaLoginResponse"
+                }
+              }
+            },
+            "description" : "A successful response."
+          }
+        },
+        "summary" : "Xsolla Login",
         "tags" : [ "AuthService" ],
         "x-codegen-request-body-name" : "body",
         "x-snapser-auth-passthrough" : true,
@@ -1908,6 +1941,10 @@
           },
           "code" : {
             "description" : "Discord code generated on the client. One of code or access_token is required",
+            "type" : "string"
+          },
+          "code_verifier" : {
+            "description" : "PKCE code verifier generated on the client. Required for mobile deep-link logins, where Discord mandates PKCE. Ignored for access-token logins.",
             "type" : "string"
           },
           "create_user" : {
@@ -2242,7 +2279,7 @@
       },
       "authLoginTypeType" : {
         "default" : "UNSPECIFIED_LOGIN_TYPE",
-        "enum" : [ "UNSPECIFIED_LOGIN_TYPE", "EMAIL", "PASSWORD", "ANON", "FACEBOOK", "GOOGLE", "APPLE", "STEAM", "XBOX", "EPIC", "APP", "DISCORD", "EMAIL_PASSWORD", "USERNAME_PASSWORD", "X" ],
+        "enum" : [ "UNSPECIFIED_LOGIN_TYPE", "EMAIL", "PASSWORD", "ANON", "FACEBOOK", "GOOGLE", "APPLE", "STEAM", "XBOX", "EPIC", "APP", "DISCORD", "EMAIL_PASSWORD", "USERNAME_PASSWORD", "X", "XSOLLA" ],
         "type" : "string"
       },
       "authOtpRequest" : {
@@ -2663,6 +2700,10 @@
       },
       "authValidateRequest" : {
         "properties" : {
+          "grpc_method" : {
+            "description" : "Fully-qualified gRPC method being proxied (OPTIONAL: used instead of method+path to validate user auth restrictions on the hermes proxy path)",
+            "type" : "string"
+          },
           "method" : {
             "description" : "HTTP method of the request to your backend (OPTIONAL: required to validate user auth restrictions)",
             "type" : "string"
@@ -2772,6 +2813,31 @@
         "type" : "object"
       },
       "authXboxLoginResponse" : {
+        "properties" : {
+          "user" : {
+            "$ref" : "#/components/schemas/authUser"
+          }
+        },
+        "type" : "object"
+      },
+      "authXsollaLoginRequest" : {
+        "properties" : {
+          "create_user" : {
+            "description" : "Whether to create a user, if it does not exist",
+            "type" : "boolean"
+          },
+          "login_metadata" : {
+            "$ref" : "#/components/schemas/authLoginMetadata"
+          },
+          "token" : {
+            "description" : "Xsolla user JWT that the client got from Xsolla Login",
+            "type" : "string"
+          }
+        },
+        "required" : [ "token" ],
+        "type" : "object"
+      },
+      "authXsollaLoginResponse" : {
         "properties" : {
           "user" : {
             "$ref" : "#/components/schemas/authUser"

@@ -5,7 +5,7 @@ Build and manage game backends without leaving your editor. The Snapser plugin b
 Works with **Claude** (Claude Code + Cowork), **OpenAI Codex**, **OpenCode**, and **Cursor** from this single repo — see [docs/INSTALL.md](docs/INSTALL.md).
 
 <!-- docs-version:start -->
-> **Bundled Snapser docs:** up to platform release **1.18.0** (December 3, 2026) · Admin SDK targets: see [data/admin-sdk/VERSION.md](data/admin-sdk/VERSION.md)
+> **Bundled Snapser docs:** up to platform release **1.19.0** (December 18, 2026) · Admin SDK targets: see [data/admin-sdk/VERSION.md](data/admin-sdk/VERSION.md)
 <!-- docs-version:end -->
 
 ## What You Can Do

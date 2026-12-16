@@ -1,0 +1,68 @@
+# 1.19.0
+##### December 18, 2026
+
+## ⚠️ Deprecations
+
+### Profiles
+1. **`request` field on a batch profile fetch** — `BatchGetProfilesResponse`'s per-user result gets a `user_id` field. The `request` field, which held the original per-user request, is **deprecated**. It still works; read `user_id` instead.
+
+---
+
+## Spotlight
+1. **Xsolla Login** — players can sign in with their Xsolla account. Enable it from the Auth tool's connector list with a Login Project Id. See [Xsolla Login](/docs/infra/snaps/auth/connectors/xsolla).
+2. **Infrastructure dashboard** — the dashboard shows CPU and memory summary tiles for every service and refreshes on demand instead of polling. A BYOSnap service can be redeployed or restarted from the same row.
+
+---
+
+## Snaps
+
+### Auth
+1. **Xsolla Login** — `PUT /v1/auth/xsolla/login` signs a player in with an Xsolla user JWT. Enable it and set a Login Project Id under the Xsolla connector settings. Auth stores only the Xsolla user Id. See [Xsolla Login](/docs/infra/snaps/auth/connectors/xsolla).
+2. **Discord sign-in with PKCE** — `DiscordLoginRequest` accepts a `code_verifier`. A mobile client that uses Discord's PKCE flow can complete a Discord sign-in. A failed Discord sign-in includes Discord's own error in the error details.
+3. **User auth restrictions on Hermes** — a restriction configured for a player's session applies to calls proxied through [Hermes](/docs/infra/snaps/game-server-fleets). Before this release, Hermes enforced no restriction; only direct REST calls did.
+
+### Analytics
+1. **Events in the Admin SDK** — event configuration (`CreateEvent`, `DeleteEvent`, `GetEvent`, `GetEvents`) is available in the Admin SDK. These calls were portal-only before.
+
+### Queues
+1. **Pause a queue** — the Admin SDK can pause and resume a queue. A paused queue hands out no messages. `Enqueue` and `Ack` still work, so the backlog grows until you resume the queue.
+   <Note>
+     The Queues admin tool does not expose pause and resume yet. Use the Admin SDK.
+   </Note>
+
+---
+
+## Web App
+
+### Snap Tools
+1. **Xsolla Login connector** — the Auth tool's connector list has a Xsolla option. The form takes a Login Project Id, a UUID, and no secret. See [Xsolla Login](/docs/infra/snaps/auth/connectors/xsolla).
+
+### Infrastructure
+1. **Dashboard redesign** — the Infrastructure dashboard has CPU and memory summary tiles for every service, and a manual refresh button in place of automatic polling. A BYOSnap service's row has **Redeploy** and **Restart** actions. Restart cycles its pods without a new deploy.
+
+### Bug Fixes
+1. **Backfill "Allow after match start"** — the Matchmaking tool's profile editor had no control for the `allow_after_match_start` toggle, and it loaded a profile only once per page load. A save from a stale copy of the form could undo a change made through the Admin SDK. The toggle shows for Matchmaking v1.17.0 and above, and the editor reloads the profile before you open it. See [Backfilling](/docs/infra/snaps/matchmaking/config-tools/add#match-profile-backfilling).
+
+---
+
+## Snapctl
+
+### Commands
+#### Inspect
+1. **`snapctl inspect logs --all`** — downloads every log line of a time range, with no line limit. Without `--all`, `inspect logs` keeps at most 50,000 lines. The server runs an export job, and snapctl shows the lines, the size, and the position in the time range while it runs. `--all` uses the same default time range as `inspect logs`. The maximum range is 31 days. Do not use `--all` with `--limit`. The server keeps each export file for 7 days, and each company can have 5 active exports at the same time. See [Snapctl](/docs/resources/cli).
+2. **Resume an export** — Ctrl-C does not stop the export job. snapctl prints a command with `--export-id`. Run it to continue the wait and the download. If the network fails, snapctl uses an HTTP `Range` request to continue the download where it stopped.
+3. **`--gzip`** — by default, snapctl decompresses the export file. Add `--gzip` to keep the `.gz` file.
+
+```bash
+# The full log of one game server for the last 7 days
+snapctl inspect logs --snapend-id gx5x6bc0 --category fleet --game-servers gs-7f2k9 --since 7d --all
+
+# Continue an export after Ctrl-C or a network error
+snapctl inspect logs --snapend-id gx5x6bc0 --export-id $export_id
+```
+
+#### BYOJob
+1. **`--build-arg`** — `byojob publish` accepts `--build-arg KEY=VALUE` and passes it to `docker build`, the same way as `byosnap` and `byogs`. Repeat the flag for more args. A `KEY` without a value takes it from your environment. Build args stay in the image history, so use `--secrets` for secrets.
+
+### Bug Fixes
+1. **Missing option messages** — a missing required option now names the flag to pass, eg: `Missing required parameter: --snapend-id` instead of `snapend_id`. This applies to `byosnap`, `byogs`, `byojob`, `snapend`, and `inspect`.

@@ -276,16 +276,23 @@
       "profilesBatchGetProfilesSingleResponse" : {
         "properties" : {
           "message" : {
+            "description" : "Error message when the profile could not be fetched",
             "type" : "string"
           },
           "request" : {
             "$ref" : "#/components/schemas/profilesGetProfileRequest"
           },
           "response" : {
+            "description" : "JSON representation of the user's profile",
             "type" : "object"
           },
           "success" : {
+            "description" : "Whether the profile was successfully fetched for this user ID",
             "type" : "boolean"
+          },
+          "user_id" : {
+            "description" : "User ID this response corresponds to",
+            "type" : "string"
           }
         },
         "type" : "object"

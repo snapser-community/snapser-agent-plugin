@@ -3,7 +3,7 @@
 
 # Snapser Release Notes — Index
 
-**Latest release: 1.18.0** (December 3, 2026). 39 releases on record, 1.0.0 (September 15, 2025) onward.
+**Latest release: 1.19.0** (December 18, 2026). 40 releases on record, 1.0.0 (September 15, 2025) onward.
 
 Each release is a file at `data/releases/<version>.mdx`. These are the Snapser
 **platform** release notes — human-readable changelogs of what shipped in the
@@ -18,7 +18,8 @@ platform, snaps, Web App, snapctl, and SDKs.
 
 | Version | Date | Sections |
 |---|---|---|
-| [1.18.0](1.18.0.mdx) | December 3, 2026 | Spotlight, Snaps, Web App, Snapctl |
+| [1.19.0](1.19.0.mdx) | December 18, 2026 | Deprecations, Spotlight, Snaps, Web App, Snapctl |
+| [1.18.0](1.18.0.mdx) | December 3, 2026 | Breaking Changes, Spotlight, Snaps, Web App, Snapctl |
 | [1.17.0](1.17.0.mdx) | November 9, 2026 | Breaking Changes, Spotlight, Snaps, Web App, Snapctl, Appendix — exact affected symbols |
 | [1.16.1](1.16.1.mdx) | October 30, 2026 | Feature Improvements |
 | [1.16.0](1.16.0.mdx) | October 19, 2026 | Spotlight, Breaking Changes, Snaps, Web App, Appendix — exact affected symbols |
@@ -67,9 +68,9 @@ table above.
 | Snap | Releases (newest first) |
 |---|---|
 | `all-snaps` | [1.18.0](1.18.0.mdx) |
-| `analytics` | [1.17.0](1.17.0.mdx), [1.4.0](1.4.0.mdx), [1.0.0](1.0.0.mdx) |
+| `analytics` | [1.19.0](1.19.0.mdx), [1.17.0](1.17.0.mdx), [1.4.0](1.4.0.mdx), [1.0.0](1.0.0.mdx) |
 | `assets` | [1.18.0](1.18.0.mdx), [1.1.0](1.1.0.mdx) |
-| `auth` | [1.18.0](1.18.0.mdx), [1.17.0](1.17.0.mdx), [1.16.0](1.16.0.mdx), [1.13.0](1.13.0.mdx), [1.12.0](1.12.0.mdx), [1.11.1](1.11.1.mdx), [1.11.0](1.11.0.mdx), [1.10.0](1.10.0.mdx), [1.9.0](1.9.0.mdx), [1.8.0](1.8.0.mdx), [1.3.3](1.3.3.mdx), [1.3.0](1.3.0.mdx) |
+| `auth` | [1.19.0](1.19.0.mdx), [1.18.0](1.18.0.mdx), [1.17.0](1.17.0.mdx), [1.16.0](1.16.0.mdx), [1.13.0](1.13.0.mdx), [1.12.0](1.12.0.mdx), [1.11.1](1.11.1.mdx), [1.11.0](1.11.0.mdx), [1.10.0](1.10.0.mdx), [1.9.0](1.9.0.mdx), [1.8.0](1.8.0.mdx), [1.3.3](1.3.3.mdx), [1.3.0](1.3.0.mdx) |
 | `chat` | [1.14.0](1.14.0.mdx) |
 | `decorators` | [1.4.0](1.4.0.mdx), [1.3.3](1.3.3.mdx) |
 | `eventbus` | [1.16.0](1.16.0.mdx), [1.7.0](1.7.0.mdx) |
@@ -87,7 +88,7 @@ table above.
 | `parties` | [1.14.0](1.14.0.mdx), [1.12.0](1.12.0.mdx), [1.6.3](1.6.3.mdx), [1.6.0](1.6.0.mdx), [1.4.0](1.4.0.mdx) |
 | `profiles` | [1.18.0](1.18.0.mdx), [1.16.0](1.16.0.mdx), [1.13.0](1.13.0.mdx) |
 | `quests` | [1.17.0](1.17.0.mdx), [1.16.0](1.16.0.mdx), [1.14.0](1.14.0.mdx), [1.10.0](1.10.0.mdx) |
-| `queues` | [1.13.0](1.13.0.mdx) |
+| `queues` | [1.19.0](1.19.0.mdx), [1.13.0](1.13.0.mdx) |
 | `remote-config` | [1.13.0](1.13.0.mdx) |
 | `rewards` | [1.6.0](1.6.0.mdx) |
 | `scheduler` | [1.17.0](1.17.0.mdx), [1.16.0](1.16.0.mdx), [1.8.0](1.8.0.mdx) |
