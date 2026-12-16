@@ -125,6 +125,18 @@ To sign out:
 snapctl logout
 ```
 
+To see which key snapctl uses, and which portal endpoint it sends requests to:
+
+```bash
+# Add --profile <name> to check a named profile
+snapctl -q whoami
+```
+
+It prints one line of JSON. The key is masked. `data.base_url` is the portal endpoint
+for this key (from the profile's `PORTAL_ENDPOINT`, or else from the key's
+environment). Admin SDK scripts use it as their host — see
+`skills/configure-snap-settings/SKILL.md`.
+
 ### Fallback / CI setup
 
 When no browser is available (headless box, CI pipeline), generate a key manually:
@@ -1031,7 +1043,7 @@ snapctl admin-sdk download --format python --snaps $snaps --out-path $out_path
 Notes:
 - The SDK is NOT tied to a Snapend — its methods take the Snapend id (`clusterId`) at call time.
 - The zip lands as `snapser-admin-sdk-python-<application-id>.zip` — the trailing UUID is the game/application ID the SDK was generated for.
-- The SDK's baked-in base URL is minted for the environment it was downloaded from — use it as-is.
+- The SDK has a baked-in base URL. Do not rely on it: pass the host from `snapctl -q whoami`, as `skills/configure-snap-settings/SKILL.md` describes.
 
 ### 11. Snap Configuration
 Retrieve snap-specific configuration from a deployed Snapend.
